@@ -4,10 +4,15 @@ permalink: /form/
 title: Contact | Tracks 4 Treats Mobile Dog Gym
 description: Call, email, or send a message to Tracks 4 Treats, Austin’s mobile dog gym.
 ---
-<section class="page-head"><h1>Get in touch</h1><p class="lead">Tell us about your pup, or ask us anything.</p></section>
-<section class="section light split top">
-  <div><h2>Call or <span>email</span></h2><p class="contact-lines"><a href="tel:{{ business.phoneLink }}">{{ business.phone }}</a><br><a href="mailto:{{ business.email }}">{{ business.email }}</a></p>
-  <dl class="hours">{% for h in business.hours %}<div><dt>{{ h.days }}</dt><dd>{{ h.time }}</dd></div>{% endfor %}</dl></div>
+{% from "snap.njk" import snap %}
+<section class="page-head choc">
+  {% deco "right top", "coral", 1 %}
+  <h1>Get in touch</h1><p class="lead">Tell us about your pup, or ask us anything.</p></section>
+{% wave "choc", "mustard", "cream", 3 %}
+<section class="section cream split top contact">
+  <div><h2>Call or <span class="swoosh">email</span></h2><p class="contact-lines"><a href="tel:{{ business.phoneLink }}">{{ business.phone }}</a><br><a href="mailto:{{ business.email }}">{{ business.email }}</a></p>
+  <dl class="hours">{% for h in business.hours %}<div><dt>{{ h.days }}</dt><dd>{{ h.time }}</dd></div>{% endfor %}</dl>
+  {{ snap(photos.article, "tilt-left blob-mustard contact-snap") }}</div>
   <form class="form" data-form="contact" data-form-url="{{ business.formEndpoint }}" novalidate>
     <label for="c-name">Name<input id="c-name" name="name" autocomplete="name" required></label>
     <label for="c-email">Email<input id="c-email" name="email" type="email" autocomplete="email" required></label>

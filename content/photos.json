@@ -6,5 +6,9 @@
   "journey": { "src": "/assets/photos/husky.jpg", "alt": "A husky trotting on the dog-powered treadmill", "w": 900, "h": 1595 },
   "about": { "src": "/assets/photos/black-white-dog.jpg", "alt": "A smiling white and black dog in a harness on the treadmill", "w": 900, "h": 1596 },
   "aboutSecond": { "src": "/assets/photos/shepherd.jpg", "alt": "A shepherd on the treadmill with its tongue out", "w": 900, "h": 1626 },
-  "article": { "src": "/assets/photos/cream-dog.jpg", "alt": "A cream-colored dog walking on the treadmill", "w": 900, "h": 1509 }
+  "article": { "src": "/assets/photos/cream-dog.jpg", "alt": "A cream-colored dog walking on the treadmill", "w": 900, "h": 1509 },
+  "heroSnap": { "src": "/assets/photos/brown-dog.jpg", "alt": "A brown dog licking its lips mid-stride on the treadmill", "w": 900, "h": 1596 },
+  "howItWorks": { "src": "/assets/photos/pointer.jpg", "alt": "A brown pointer grinning on the treadmill, tongue out", "w": 900, "h": 1593 },
+  "notFound": { "src": "/assets/photos/doodle.jpg", "alt": "A curly golden dog standing on the treadmill", "w": 900, "h": 1600 },
+  "finn": { "src": "/assets/photos/finn-longhorn.jpg", "alt": "Finn, a brown and white dog, smiling with his tongue out in a field while a longhorn looks on", "w": 600, "h": 800 }
 }

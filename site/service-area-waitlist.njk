@@ -4,5 +4,9 @@ permalink: /service-area-waitlist/
 title: Service Area Waitlist | Tracks 4 Treats Mobile Dog Gym
 description: Not seeing your area on our current route? Join our waitlist and we’ll be the first to reach out when we expand into your neighborhood.
 ---
-<section class="page-head"><h1>Service area waitlist</h1><p class="lead">Not seeing your area on our current route? Join our waitlist and we’ll be the first to reach out when we expand into your neighborhood.</p></section>
-<section class="section light">{% include "waitlist-form.njk" %}</section>
+{% wave "choc", "coral", "mustard", 4, "under-header" %}
+<section class="page-head mustard">
+  {% deco "right low", "coral" %}
+  <h1>Service area waitlist</h1><p class="lead">Not seeing your area on our current route? Join our waitlist and we’ll be the first to reach out when we expand into your neighborhood.</p></section>
+{% wave "mustard", "coral", "cream", 4 %}
+<section class="section cream form-section">{% include "waitlist-form.njk" %}</section>

@@ -1,0 +1,1 @@
+{% macro snap(photo, class, lazy=true) %}<div class="snap {{ class }}"><img src="{{ photo.src }}" alt="{{ photo.alt }}" width="{{ photo.w }}" height="{{ photo.h }}"{% if lazy %} loading="lazy"{% endif %}></div>{% endmacro %}

@@ -1,4 +1,5 @@
 import { readFileSync, readdirSync } from 'node:fs';
+import shapes from './shapes.js';
 
 const load = name => JSON.parse(readFileSync(`content/${name}.json`, 'utf8'));
 
@@ -8,6 +9,7 @@ export default function (config) {
     const name = file.replace('.json', '');
     config.addGlobalData(name, () => load(name));
   }
+  shapes(config);
   config.addWatchTarget('content');
   config.addPassthroughCopy({ 'site/assets': 'assets' });
   config.addGlobalData('year', () => new Date().getFullYear());
@@ -18,7 +20,7 @@ export default function (config) {
       if (!this.page.outputPath?.endsWith('.html')) return html;
       const root = '../'.repeat(this.page.url.split('/').length - 2) || './';
       if (this.page.url === '/') {
-        html = html.replace('</title>', '</title>\n<meta name="claude:search" content="Preview of the new Tracks 4 Treats website, a mobile dog gym in Austin. Visitors can read how a visit works, compare prices and plans, take a fitness quiz, and open the booking page. Cream background with orange, green and blue accents and photos of dogs on treadmills.">');
+        html = html.replace('</title>', '</title>\n<meta name="claude:search" content="Preview of the new Tracks 4 Treats website, a mobile dog gym in Austin. Visitors can read how a visit works, compare prices and plans, take a fitness quiz, and open the booking page. Cream, chocolate brown, mustard and coral with flowing waves and photos of dogs on treadmills.">');
       }
       // Previews cannot show other sites inside a page.
       html = html.replace(/<iframe class="map round".*?<\/iframe>/s, '<div class="map round center"><p>Your Google map appears here on the live site.</p></div>');

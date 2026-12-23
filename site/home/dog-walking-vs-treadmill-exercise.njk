@@ -2,11 +2,17 @@
 layout: base.njk
 title: Dog Walking vs Dog Treadmill Exercise | T4T Mobile Dog Gym
 description: Kick back and enjoy a quick 4-minute read about the perks of dog treadmill exercise versus traditional dog walking.
+band: true
 ---
-<section class="page-head"><h1>Traditional dog walking vs. treadmill exercise</h1></section>
-<article class="section light prose">
+{% from "snap.njk" import snap %}
+{% wave "choc", "coral", "mustard", 4, "under-header" %}
+<section class="page-head mustard">
+  {% deco "right low", "coral" %}
+  <h1>Traditional dog walking vs. treadmill exercise</h1></section>
+{% wave "mustard", "coral", "cream", 4 %}
+<article class="section cream prose">
 <p>As our world grapples with the challenges of climate change, pet owners are faced with the predicament of providing their furry companions with sufficient exercise while maintaining their safety. Traditional dog walking is undoubtedly a cherished activity, promoting both physical health and bonding between pet and owner. However, climate-controlled treadmill workouts present a compelling alternative in certain scenarios, ensuring the well-being of both pets and their owners. In this blog post, we explore the benefits of climate-controlled treadmill workouts for dogs and their human counterparts.</p>
-<img class="round" src="{{ photos.article.src }}" alt="{{ photos.article.alt }}" width="{{ photos.article.w }}" height="{{ photos.article.h }}">
+{{ snap(photos.article, "tilt-right blob-mustard") }}
 <h2>Weather Independence</h2>
 <p>Dog walking in Austin, TX is a beloved activity for pet owners and their furry companions. As we all know, one thing we can expect in Texas during summer is the unforgiving heat. While we may endure these scorching days, it’s important to consider the impact on our furbabies. Pavement temperatures can soar up to 170 degrees Fahrenheit! While we have the luxury of wearing shoes, our four-legged friends often do not.</p>
 <p>This is where climate-controlled treadmill workouts offer a fantastic solution. The primary advantage lies in their immunity to inclement weather conditions. Austin’s weather can be unpredictable, with rain, snow, extreme heat, or freezing temperatures affecting traditional dog walks, making them unpleasant or even unsafe. By opting for climate-controlled treadmill workouts, pets can exercise comfortably in a controlled environment, avoiding exposure to harsh weather elements. This ensures consistent physical activity, which is vital for maintaining your dog’s overall health and well-being.</p>
@@ -16,4 +22,3 @@ description: Kick back and enjoy a quick 4-minute read about the perks of dog tr
 <p>In bustling Austin, TX, modern lifestyles often demand much of our time, leaving us with limited opportunities for outdoor activities. Tracks 4 Treats is here to assist pet owners in maintaining busy lives while catering to the needs of their beloved pets. With our easy and convenient appointment scheduling, we ensure that our services fit seamlessly into your schedule. With us, you can fulfill your other commitments while ensuring your doggo is well taken care of.</p>
 <p>While traditional dog walking still and will always hold a special place in pet owners’ hearts, climate-controlled treadmill workouts have emerged as a compelling alternative. Our mobile dog gym here at Tracks 4 Treats provides a safe, weather-independent, and customizable exercise option, ensuring your furry companion stays active and healthy regardless of external conditions. Making the right decision between traditional dog walking and treadmill workouts depends on various factors, including your dog’s individual needs, lifestyle, and available resources. Striking a balance between the two can contribute to your pet’s overall well-being. If you are ever in need of a convenient, safe, and limitless workout for your four-legged friend choose our mobile dog gym in Austin, TX, and give your furbaby the gift of a healthier and happier lifestyle.</p>
 </article>
-{% include "book-band.njk" %}

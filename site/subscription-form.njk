@@ -5,8 +5,11 @@ title: Start a Plan | Tracks 4 Treats Mobile Dog Gym
 noindex: true
 script: plans.js
 ---
-<section class="page-head"><h1>Start your plan</h1><p class="lead">Tell us about you and your dog. We’ll follow up to find the days and times that work best for you.</p></section>
-<section class="section light" id="signup" data-plans='{{ pricing.plans | dump | escape }}'>
+<section class="page-head choc">
+  {% deco "right top", "coral" %}
+  <h1>Start your plan</h1><p class="lead">Tell us about you and your dog. We’ll follow up to find the days and times that work best for you.</p></section>
+{% wave "choc", "mustard", "cream", 1 %}
+<section class="section cream form-section" id="signup" data-plans='{{ pricing.plans | dump | escape }}'>
 <form class="form" data-form="subscription" data-form-url="{{ business.formEndpoint }}" data-next="/thank-you/" novalidate>
   <p class="form-note">All fields are required unless marked optional.</p>
   <h2>Your plan</h2>

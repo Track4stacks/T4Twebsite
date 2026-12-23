@@ -9,6 +9,6 @@
   "devDependencies": {
     "@11ty/eleventy": "^3.2.0",
     "@fontsource-variable/dm-sans": "^5.3.1",
-    "@fontsource-variable/nunito": "^5.3.1"
+    "@fontsource-variable/league-spartan": "^5.3.1"
   }
 }

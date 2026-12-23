@@ -3,5 +3,11 @@ layout: base.njk
 permalink: /404.html
 title: Page Not Found | Tracks 4 Treats
 noindex: true
+endsOn: choc
 ---
-<section class="page-head center"><h1>This page ran off</h1><p class="lead">We couldn’t find what you were looking for.</p><a class="button" href="/">Back to the homepage</a></section>
+{% from "snap.njk" import snap %}
+<section class="page-head choc with-photo solo">
+  {% deco "left low", "coral" %}{% deco "right top", "none" %}
+  <div><h1>This page ran off</h1><p class="lead">We couldn’t find what you were looking for.</p><a class="button" href="/">Back to the homepage</a></div>
+  {{ snap(photos.notFound, "tilt-right blob-mustard", false) }}
+</section>

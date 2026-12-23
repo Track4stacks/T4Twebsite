@@ -1,4 +1,5 @@
-<section class="band sky book-band">
-  <div><h2>{{ bandTitle or "A little run. A whole lot of happy." }}</h2><p>{{ bandText or "Pick your dog count and a time that works. We’ll bring the gym." }}</p></div>
-  <a class="button" href="{{ business.bookingUrl }}">Book a run</a>
+<section class="section mustard book-band">
+  {% deco "left low", "coral" %}
+  <div><p class="groove">{{ business.slogan.open }}</p><h2>{{ bandTitle or "A little run. A whole lot of happy." }}</h2><p>{{ bandText or "Pick your dog count and a time that works. We’ll bring the gym." }}</p></div>
+  <a class="button big" href="{{ business.bookingUrl }}">Book a run</a>
 </section>

@@ -3,23 +3,39 @@ layout: base.njk
 permalink: /mobile-dog-gym-austin/
 title: Mobile Dog Gym Austin | About Tracks 4 Treats
 description: Meet Tracks 4 Treats, the mobile dog gym that brings 1-on-1, dog-powered treadmill workouts to driveways across Austin, Texas.
+band: true
 ---
-<section class="page-head"><h1>A gym made for dogs, brought to your door</h1><p class="lead">Tracks 4 Treats is Austin’s new and innovative way to exercise your pup.</p></section>
-<section class="section light split">
-  <div><h2>How we’re <span>different</span></h2>
+{% from "snap.njk" import snap %}
+{% set me = about %}
+{% wave "choc", "coral", "mustard", 4, "under-header" %}
+<section class="page-head mustard">
+  {% deco "right low", "coral" %}
+  <h1>A gym made for dogs, brought to your door</h1><p class="lead">Tracks 4 Treats is Austin’s new and innovative way to exercise your pup.</p>
+</section>
+{% wave "mustard", "coral", "cream", 4 %}
+<section class="section cream split story">
+  <div class="story-photo">{{ snap(photos.finn, "tilt-left blob-coral", false) }}</div>
+  <div>
+    <h2>{{ me.heading }}</h2>
+    {% for p in me.story %}<p{% if loop.first %} class="story-open"{% endif %}>{{ p }}</p>
+    {% endfor %}
+    <div class="signature"><p class="sign-name">{{ me.name }}</p>
+    <p class="sign-lines"><a href="tel:{{ business.phoneLink }}">{{ me.phone }}</a><a href="mailto:{{ me.email }}">{{ me.email }}</a></p></div>
+  </div>
+</section>
+{% wave "cream", "mustard", "choc", 2 %}
+<section class="section choc split">
+  {% deco "right top", "coral", 1 %}
+  <div><h2>How we’re <span class="swoosh">different</span></h2>
   <p>Our purpose-built treadmills are tailor-made for dogs, giving them an ideal outlet for energy that often goes untapped. Unlike a regular dog walk, a treadmill session keeps your furry friend focused on one goal: earning those “Tracks 4 Treats.”</p>
-  <p>Your trainer works closely with your dog, so they learn to use the treadmill safely and effectively, and watches throughout the workout to prevent overexertion.</p></div>
-  <img class="round tall" src="{{ photos.about.src }}" alt="{{ photos.about.alt }}" width="{{ photos.about.w }}" height="{{ photos.about.h }}">
-</section>
-<section class="section sand split">
-  <img class="round tall" src="{{ photos.aboutSecond.src }}" alt="{{ photos.aboutSecond.alt }}" width="{{ photos.aboutSecond.w }}" height="{{ photos.aboutSecond.h }}" loading="lazy">
-  <div><h2>One dog. One coach. <span>No crowd.</span></h2>
+  <p>Your trainer works closely with your dog, so they learn to use the treadmill safely and effectively, and watches throughout the workout to prevent overexertion.</p>
+  <h3 class="big-h3">One dog. One coach. No crowd.</h3>
   <p>It’s an especially good option for dogs facing age-related limitations, health issues, reactivity, or leash manners, who may not be able to enjoy long walks or runs.</p>
-  <p>We serve Austin and the cities around it. If you’re interested in a session, please reach out.</p>
-  <div class="actions"><a class="button" href="{{ business.bookingUrl }}">Book a run</a><a class="text-link" href="/form/">Ask us a question</a></div></div>
+  <a class="text-link" href="/form/">Ask us a question</a></div>
+  <div class="snap-pair">{{ snap(photos.about, "tilt-left blob-mustard") }}{{ snap(photos.aboutSecond, "tilt-right") }}</div>
 </section>
-<section class="section light"><h2 class="wide">What dog parents <span>say</span></h2>
+{% wave "choc", "mustard", "cream", 3 %}
+<section class="section cream center-head"><h2 class="wide">What dog parents <span class="swoosh">say</span></h2>
   <div class="three quotes">{% for r in reviews.more %}<blockquote><p>“{{ r.quote }}”</p><footer>{{ r.name }}, Google review</footer></blockquote>{% endfor %}</div>
   <a class="text-link" href="{{ reviews.link }}">Read our {{ reviews.count }} Google reviews</a>
 </section>
-{% include "book-band.njk" %}

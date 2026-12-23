@@ -3,9 +3,14 @@ layout: base.njk
 permalink: /faqs/
 title: FAQs | Tracks 4 Treats Mobile Dog Gym
 description: Answers about your dog’s first treadmill run, how the treadmills work, rescheduling, plans, and where we go.
+band: true
+endsOn: butter
 ---
-<section class="page-head"><h1>Good questions</h1><p class="lead">Still curious? <a href="/form/">Send us a message</a> or call {{ business.phone }}.</p></section>
-{% for group in faqs %}
-<section class="section faq-list{% if loop.index is odd %} light{% endif %}"><h2>{{ group.group }}</h2><div>{% for i in group.items %}<details><summary>{{ i.q }}</summary><p>{{ i.a }}{% if i.link %} <a href="{{ i.link }}">{{ i.linkText }}</a>{% endif %}</p></details>{% endfor %}</div></section>
+<section class="page-head choc">
+  {% deco "right top", "coral" %}
+  <h1>Good questions</h1><p class="lead">Still curious? <a href="/form/">Send us a message</a> or call {{ business.phone }}.</p></section>
+{% wave "choc", "mustard", "cream", 1 %}
+{% for group in faqs %}{% set tone = "cream" if loop.index is odd else "butter" %}
+{% if not loop.first %}{% if tone == "cream" %}{% wave "butter", "mustard", "cream", 4 %}{% else %}{% wave "cream", "mustard", "butter", 3 %}{% endif %}{% endif %}
+<section class="section faq-list {{ tone }}"><h2>{{ group.group }}</h2><div>{% for i in group.items %}<details><summary>{{ i.q }}</summary><p>{{ i.a }}{% if i.link %} <a href="{{ i.link }}">{{ i.linkText }}</a>{% endif %}</p></details>{% endfor %}</div></section>
 {% endfor %}
-{% include "book-band.njk" %}

@@ -1,6 +1,7 @@
 {
   "name": "Tracks 4 Treats Mobile Dog Gym",
   "shortName": "Tracks 4 Treats",
+  "slogan": { "ask": "Love your dog?", "answer": "Jog your dog!", "groove": "Come get movin’ & groovin’", "first": "Austin’s first gym on wheels", "open": "Open for appointments" },
   "url": "https://tracks4treats.com",
   "email": "run@tracks4treats.com",
   "phone": "(832) 542-3259",
@@ -19,5 +20,10 @@
   "mapEmbed": "https://www.google.com/maps/d/embed?mid=1sHcqGWER4TK43p97bA6iMHAdmaCbDO0&ehbc=2E312F",
   "mapLink": "https://www.google.com/maps/d/viewer?mid=1sHcqGWER4TK43p97bA6iMHAdmaCbDO0",
   "tracking": { "googleAnalytics": "G-FHVR548489", "facebookPixel": "1061740909350996" },
-  "formEndpoint": ""
+  "formEndpoint": "",
+  "formRecipients": {
+    "contact": "run@tracks4treats.com",
+    "waitlist": "run@tracks4treats.com",
+    "subscription": "Plans@tracks4treats.com"
+  }
 }

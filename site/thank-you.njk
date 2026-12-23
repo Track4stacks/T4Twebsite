@@ -3,5 +3,11 @@ layout: base.njk
 permalink: /thank-you/
 title: Thank You | Tracks 4 Treats Mobile Dog Gym
 noindex: true
+endsOn: mustard
+footerRibbon: coral
 ---
-<section class="page-head center"><h1>Thank you!</h1><p class="lead">Your subscription form has been submitted. Please be on the lookout for a follow-up email.</p><a class="button" href="/">Back to the homepage</a></section>
+{% wave "choc", "coral", "mustard", 4, "under-header" %}
+<section class="page-head mustard center">
+  {% deco "left low", "coral" %}{% deco "right top", "coral", 1 %}
+  <div class="badge-circle"><img src="/assets/badge.png" alt="" width="420" height="489"></div>
+  <h1>Thank you!</h1><p class="lead">Your subscription form has been submitted. Please be on the lookout for a follow-up email.</p><a class="button" href="/">Back to the homepage</a></section>
