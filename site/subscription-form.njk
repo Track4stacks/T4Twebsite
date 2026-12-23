@@ -17,6 +17,7 @@ script: plans.js
   <label for="s-dogs">Number of dogs<select id="s-dogs" name="dogs">{% for s in pricing.sessions %}<option>{{ s.dogs }}</option>{% endfor %}</select></label></div>
   <label for="s-freq" id="s-freq-row" hidden>Sessions a week<select id="s-freq" name="sessionsPerWeek">{% for n in pricing.plans[2].perWeek %}<option>{{ n }}</option>{% endfor %}</select></label>
   <p class="summary" id="s-summary" role="status"></p>
+  <p class="form-note">{{ pricing.billingNote }}</p>
   <label for="s-billing">How often would you like to be billed?<select id="s-billing" name="billing">{% for o in pricing.billingOptions %}<option{% if loop.last %} selected{% endif %}>{{ o }}</option>{% endfor %}</select></label>
   <label for="s-times">Days and times that usually work (optional)<input id="s-times" name="preferredTimes"></label>
   <h2>About you</h2>

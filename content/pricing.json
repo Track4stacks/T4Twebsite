@@ -25,10 +25,11 @@
       "button": "Go all-in with Sprint"
     }
   ],
+  "billingNote": "Four weeks is an average. Your exact number of sessions and total can vary a little depending on the month.",
   "billingOptions": ["Every week", "Every 2 weeks", "Every 4 weeks"],
   "questions": [
     { "q": "What’s the actual difference between Trot, Stride, and Sprint?", "a": "It’s session frequency, not session quality: every plan gets the same 1-on-1 coaching. Trot is every two weeks, a low-commitment way to start. Stride is weekly, the pace most dogs need for real conditioning. Sprint is for dogs that need frequent structured exercise, and you pick 2, 3, or 4 sessions a week." },
-    { "q": "How does billing work?", "a": "Billing options are available every 1, 2, or 4 weeks on all plans; pick whichever matches how you budget." },
+    { "q": "How does billing work?", "a": "Billing options are available every 1, 2, or 4 weeks on all plans; pick whichever matches how you budget. Four weeks is an average, so your exact number of sessions and total can vary a little depending on the month." },
     { "q": "Can I change plans later?", "a": "Yes, you can move up or down a tier, or adjust your Sprint frequency, at any time. Changes take effect from your next billing cycle." },
     { "q": "What if I need to pause or skip a week?", "a": "Life happens. Reach out ahead of time and we’ll work with you to reschedule rather than lose the session." },
     { "q": "Does the price change if I have more than one dog?", "a": "Yes, every plan is priced per household. Use the dog-count selector above to see exact pricing for 1 to 4 dogs." }
