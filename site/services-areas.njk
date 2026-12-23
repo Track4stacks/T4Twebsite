@@ -1,0 +1,16 @@
+---
+layout: base.njk
+permalink: /services-areas/
+title: Service Areas | Tracks 4 Treats Mobile Dog Gym
+description: Our mobile dog gym serves Austin, Leander, Round Rock, Georgetown, Hutto, Manor, Elgin, Del Valle, and Manchaca. Not on the list? Join the waitlist.
+---
+<section class="page-head"><h1>Where we run</h1><p class="lead">We bring the gym to Austin and the cities around it.</p></section>
+<section class="section light split map-split">
+  <div><h2>Our service <span>areas</span></h2><ul class="areas">{% for a in business.areas %}<li>{{ a }}</li>{% endfor %}</ul>
+  <p>Outside these areas, we charge a travel fee based on distance. See our <a href="/policies/">policies</a>.</p><a class="button" href="{{ business.bookingUrl }}">Book a run</a></div>
+  <div><iframe class="map round" src="{{ business.mapEmbed }}" title="Map of our service area" loading="lazy"></iframe><p><a class="text-link" href="{{ business.mapLink }}">Open the map in Google Maps</a></p></div>
+</section>
+<section class="section sky split" id="waitlist">
+  <div><h2>Not on the <span>map yet?</span></h2><p>Join our waitlist and we’ll be the first to reach out when we expand into your neighborhood.</p></div>
+  {% include "waitlist-form.njk" %}
+</section>

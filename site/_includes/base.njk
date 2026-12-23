@@ -1,0 +1,53 @@
+{% set b = business %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }}</title>
+{% if description %}<meta name="description" content="{{ description }}">{% endif %}
+{% if noindex %}<meta name="robots" content="noindex,follow">{% endif %}
+<meta name="theme-color" content="#fff9ee">
+<link rel="canonical" href="{{ b.url }}{{ page.url }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ b.url }}{{ page.url }}">
+<meta property="og:image" content="{{ b.url }}{{ photos.van.src }}">
+{% if description %}<meta property="og:description" content="{{ description }}">{% endif %}
+<link rel="icon" type="image/png" href="/assets/icon.png">
+<link rel="preload" href="/assets/fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css">
+{% if journey %}<link rel="stylesheet" href="/assets/journey.css">{% endif %}
+{% if page.url == "/" %}{% include "schema.njk" %}{% endif %}
+</head>
+<body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
+{% if bare %}{{ content | safe }}{% else %}
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <a class="brand" href="/"><img src="/assets/logo.png" alt="Tracks 4 Treats home" width="420" height="161"></a>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-icon" aria-hidden="true"></span>Menu</button>
+  <nav id="menu" class="menu" aria-label="Main">
+    {% for item in navigation %}<a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.text }}</a>
+    {% endfor %}
+  </nav>
+  <a class="button small header-book" href="{{ b.bookingUrl }}">Book a run</a>
+</header>
+<main id="main">
+{{ content | safe }}
+</main>
+<footer class="footer">
+  <div class="footer-grid">
+    <div><a class="brand" href="/"><img src="/assets/logo.png" alt="Tracks 4 Treats home" width="420" height="161" loading="lazy"></a><p>Austin’s mobile dog gym.<br>Powered by paws.</p></div>
+    <nav aria-label="Footer"><h2>Explore</h2>{% for item in navigation %}<a href="{{ item.url }}">{{ item.text }}</a>{% endfor %}<a href="/policies/">Policies</a></nav>
+    <div><h2>Get in touch</h2><a href="mailto:{{ b.email }}">{{ b.email }}</a><a href="tel:{{ b.phoneLink }}">{{ b.phone }}</a>{% for h in b.hours %}<p class="footer-hours">{{ h.days }}<br>{{ h.time }}</p>{% endfor %}</div>
+    <div><h2>Follow the pack</h2>{% for name, link in b.social %}<a href="{{ link }}">{{ name }}</a>{% endfor %}<a href="/home/dog-walking-vs-treadmill-exercise/">Dog walking vs. treadmill</a></div>
+  </div>
+  <p class="copyright">© {{ year }} {{ b.name }}</p>
+</footer>
+<div class="mobile-book"><span>Sessions from ${{ pricing.sessions[0].price }}</span><a class="button small" href="{{ b.bookingUrl }}">Book a run</a></div>
+{% endif %}
+<script src="/assets/site.js" data-host="{{ b.url }}" data-ga="{{ b.tracking.googleAnalytics }}" data-pixel="{{ b.tracking.facebookPixel }}" defer></script>
+{% if journey %}<script src="/assets/journey.js" defer></script>{% endif %}
+{% if script %}<script src="/assets/{{ script }}" defer></script>{% endif %}
+</body>
+</html>

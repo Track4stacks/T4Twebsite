@@ -1,0 +1,14 @@
+{
+  "name": "tracks4treats-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve --port=4317"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.2.0",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/nunito": "^5.3.1"
+  }
+}

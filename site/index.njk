@@ -1,0 +1,61 @@
+---
+layout: base.njk
+title: Tracks 4 Treats | Austin’s Mobile Dog Gym
+description: Tracks 4 Treats brings a climate-controlled, dog-powered gym to your driveway in Austin, Texas. See prices and book your dog’s run online.
+---
+<section class="hero">
+  <div class="hero-copy">
+    <p class="kicker">Austin’s mobile dog gym</p>
+    <h1>Big energy. Better <span>days.</span></h1>
+    <p class="lead">Give that boundless energy somewhere to go. A climate-controlled gym, a dedicated coach, and a run at your dog’s own pace, right in your driveway.</p>
+    <div class="actions"><a class="button" href="{{ business.bookingUrl }}">Book your dog’s first run</a><a class="text-link" href="/how-it-works/">See how it works</a></div>
+    <p class="fine">20–30 minute workouts, from ${{ pricing.sessions[0].price }} per visit</p>
+  </div>
+  <div class="hero-media">
+    <video autoplay muted loop playsinline poster="{{ photos.heroVideo.poster }}" aria-label="{{ photos.heroVideo.alt }}"><source src="{{ photos.heroVideo.src }}" type="video/mp4"></video>
+    <img class="stamp" src="/assets/badge.png" alt="" width="420" height="489">
+    <button class="video-toggle" type="button">Pause video</button>
+  </div>
+</section>
+<section class="section light">
+  <h2 class="wide">Their energy, put to <span>good use.</span></h2>
+  <div class="three">
+    <article><h3>Your driveway. Their gym.</h3><p>Skip the car ride. Our mobile gym brings the workout right to your door.</p></article>
+    <article><h3>Texas heat? We’re cool.</h3><p>A climate-controlled van means a comfortable workout away from hot pavement and outdoor distractions.</p></article>
+    <article><h3>Their paws. Their pace.</h3><p>No motor setting the speed. Our dog-powered treadmills let your pup walk, jog, or run.</p></article>
+  </div>
+</section>
+<section class="section sky split">
+  <img class="round" src="{{ photos.insideVan.src }}" alt="{{ photos.insideVan.alt }}" width="{{ photos.insideVan.w }}" height="{{ photos.insideVan.h }}" loading="lazy">
+  <div>
+    <h2>A new routine in three <span>steps.</span></h2>
+    <ol class="steps">
+      <li><h3>Pick your run.</h3><p>Check your service area, then choose a session and an available time.</p></li>
+      <li><h3>We roll up.</h3><p>Your coach meets you at home and walks your dog out to the van.</p></li>
+      <li><h3>Let the good times run.</h3><p>A 20–30 minute workout at their pace, then it’s back to you for post-run cuddles.</p></li>
+    </ol>
+    <a class="text-link" href="/how-it-works/">More about a visit</a>
+  </div>
+</section>
+<section class="section light split review">
+  <div>
+    <blockquote><p>“{{ reviews.featured.quote }}”</p><footer>{{ reviews.featured.name }}, Google review</footer></blockquote>
+    <a class="text-link" href="{{ reviews.link }}">Read our {{ reviews.count }} Google reviews</a>
+  </div>
+  <img class="round" src="{{ photos.review.src }}" alt="{{ photos.review.alt }}" width="{{ photos.review.w }}" height="{{ photos.review.h }}" loading="lazy">
+</section>
+<section class="section" id="Pricing">
+  <h2 class="wide">One dog, or the <span>whole pack.</span></h2>
+  {% include "prices.njk" %}
+  <p class="after-prices">Want a regular routine? Plans start at ${{ pricing.plans[2].perSession["1"] }} per session. <a href="/plans/">Compare plans</a></p>
+</section>
+<section class="section sand split">
+  <div>
+    <h2>Local roots. Happy <span>paws.</span></h2>
+    <p>We run in {% for a in business.areas %}{% if loop.last %}and {% endif %}{{ a }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+    <dl class="hours">{% for h in business.hours %}<div><dt>{{ h.days }}</dt><dd>{{ h.time }}</dd></div>{% endfor %}</dl>
+    <div class="actions"><a class="button" href="/services-areas/">Check our service area</a><a class="text-link" href="/service-area-waitlist/">Join the waitlist</a></div>
+  </div>
+  <img class="round" src="{{ photos.van.src }}" alt="{{ photos.van.alt }}" width="{{ photos.van.w }}" height="{{ photos.van.h }}" loading="lazy">
+</section>
+{% include "book-band.njk" %}

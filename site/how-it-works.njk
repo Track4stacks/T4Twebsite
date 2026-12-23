@@ -1,0 +1,46 @@
+---
+layout: base.njk
+permalink: /how-it-works/
+title: How It Works | Tracks 4 Treats Mobile Dog Gym
+description: What happens on a visit from our mobile dog gym, how to get your dog ready, and how dogs learn to love the treadmill.
+journey: true
+---
+<section class="page-head"><h1>How it works</h1><p class="lead">Our fitness coach comes to you, walks your pup out to the van for a 20–30 minute workout, then brings them back to your door.</p></section>
+<section class="section light split">
+  <div>
+    <h2>What to <span>expect</span></h2>
+    <ol class="steps">
+      <li><h3>Pick your run.</h3><p>Check your service area, then choose a session and an available time in our online calendar.</p></li>
+      <li><h3>We roll up.</h3><p>Your coach meets you at home and helps your dog get comfortable in the gym. You’re welcome to hop in, too.</p></li>
+      <li><h3>Let the good times run.</h3><p>A 20–30 minute workout, at their pace. Then we leash them back up and walk them home to you.</p></li>
+    </ol>
+  </div>
+  <img class="round" src="{{ photos.insideVan.src }}" alt="{{ photos.insideVan.alt }}" width="{{ photos.insideVan.w }}" height="{{ photos.insideVan.h }}">
+</section>
+<section class="section sky">
+  <h2 class="wide">Before the <span>run</span></h2>
+  <div class="three">
+    <article><h3>Bathroom break</h3><p>Let your dog use the restroom before we arrive.</p></article>
+    <article><h3>No food for an hour</h3><p>Do not feed your dog for one hour before the run.</p></article>
+    <article><h3>Harness on</h3><p>If your dog has a harness, please have it on them.</p></article>
+  </div>
+</section>
+<section class="section dog-journey">
+  <h2 class="wide">From first steps to <span>full tail wags</span></h2>
+  <p class="lead">Every dog progresses differently. These are milestones, not a race or a fixed session timeline.</p>
+  {% include "journey.njk" %}
+</section>
+<section class="section light split">
+  <img class="round tall" src="{{ photos.journey.src }}" alt="{{ photos.journey.alt }}" width="{{ photos.journey.w }}" height="{{ photos.journey.h }}" loading="lazy">
+  <div>
+    <h2>Why treadmill <span>exercise?</span></h2>
+    <ul class="ticks">
+      <li>Supports healthy weight management and weight loss</li>
+      <li>Reduces boredom and destructive behavior</li>
+      <li>Distraction-free workout, with no fire hydrants, scents, or other dogs</li>
+      <li>A safe alternative in extreme weather, when Texas pavement gets too hot for paws</li>
+    </ul>
+    <a class="text-link" href="/home/dog-walking-vs-treadmill-exercise/">Dog walking vs. treadmill exercise</a>
+  </div>
+</section>
+{% set bandTitle = "Ready for their first run?" %}{% include "book-band.njk" %}

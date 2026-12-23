@@ -1,7 +1,7 @@
-# Booking and subscription integration
+# Booking and plans
 
-The branded `/booking/` flow replaces the former Setmore homepage embed. It is currently a clearly labeled design preview with example availability, no data submission, no appointment creation, and no charges.
+Every "Book a run" button links to the Setmore booking page. The address is `bookingUrl` in `content/business.json`.
 
-Recurring memberships use **Shopify subscription checkout**, with Biweekly (every other week), Weekly, and Twice a week visit choices. Square is not the membership checkout path. Live scheduling needs a secure backend; Setmore API access is still needed if Setmore remains the scheduling provider.
+Plan requests go through the form at `/subscription-form/`. The customer picks a plan, dog count and billing frequency, and the team follows up by hand to agree days and times. The form takes no payment and reserves no appointments.
 
-See [the Shopify setup and activation guide](shopify/README.md) for authoritative installation instructions, billing assumptions, integration requirements, and verification status. Never commit API tokens or payment credentials.
+Prices come from `content/pricing.json`. Never commit API tokens or payment credentials.

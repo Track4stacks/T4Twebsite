@@ -1,0 +1,25 @@
+---
+layout: base.njk
+permalink: /mobile-dog-gym-austin/
+title: Mobile Dog Gym Austin | About Tracks 4 Treats
+description: Meet Tracks 4 Treats, the mobile dog gym that brings 1-on-1, dog-powered treadmill workouts to driveways across Austin, Texas.
+---
+<section class="page-head"><h1>A gym made for dogs, brought to your door</h1><p class="lead">Tracks 4 Treats is Austin’s new and innovative way to exercise your pup.</p></section>
+<section class="section light split">
+  <div><h2>How we’re <span>different</span></h2>
+  <p>Our purpose-built treadmills are tailor-made for dogs, giving them an ideal outlet for energy that often goes untapped. Unlike a regular dog walk, a treadmill session keeps your furry friend focused on one goal: earning those “Tracks 4 Treats.”</p>
+  <p>Your trainer works closely with your dog, so they learn to use the treadmill safely and effectively, and watches throughout the workout to prevent overexertion.</p></div>
+  <img class="round tall" src="{{ photos.about.src }}" alt="{{ photos.about.alt }}" width="{{ photos.about.w }}" height="{{ photos.about.h }}">
+</section>
+<section class="section sand split">
+  <img class="round tall" src="{{ photos.aboutSecond.src }}" alt="{{ photos.aboutSecond.alt }}" width="{{ photos.aboutSecond.w }}" height="{{ photos.aboutSecond.h }}" loading="lazy">
+  <div><h2>One dog. One coach. <span>No crowd.</span></h2>
+  <p>It’s an especially good option for dogs facing age-related limitations, health issues, reactivity, or leash manners, who may not be able to enjoy long walks or runs.</p>
+  <p>We serve Austin and the cities around it. If you’re interested in a session, please reach out.</p>
+  <div class="actions"><a class="button" href="{{ business.bookingUrl }}">Book a run</a><a class="text-link" href="/form/">Ask us a question</a></div></div>
+</section>
+<section class="section light"><h2 class="wide">What dog parents <span>say</span></h2>
+  <div class="three quotes">{% for r in reviews.more %}<blockquote><p>“{{ r.quote }}”</p><footer>{{ r.name }}, Google review</footer></blockquote>{% endfor %}</div>
+  <a class="text-link" href="{{ reviews.link }}">Read our {{ reviews.count }} Google reviews</a>
+</section>
+{% include "book-band.njk" %}

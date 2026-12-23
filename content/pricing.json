@@ -1,0 +1,36 @@
+{
+  "sessions": [
+    { "dogs": 1, "label": "1 dog", "price": 60, "length": "30-minute appointment" },
+    { "dogs": 2, "label": "2 dogs", "price": 80, "length": "30-minute appointment" },
+    { "dogs": 3, "label": "3 dogs", "price": 95, "length": "30-minute appointment" },
+    { "dogs": 4, "label": "4 dogs", "price": 120, "length": "60-minute appointment" }
+  ],
+  "plans": [
+    {
+      "id": "trot", "name": "Trot", "cadence": "Every other week", "runs": 2,
+      "perSession": { "1": 60, "2": 80, "3": 95, "4": 120 },
+      "features": ["Reserved day and time", "Same 20–30 minute 1-on-1 session", "Easiest way to try recurring", "Cancel anytime"],
+      "button": "Start with Trot"
+    },
+    {
+      "id": "stride", "name": "Stride", "cadence": "Weekly", "runs": 4, "popular": true,
+      "perSession": { "1": 55, "2": 75, "3": 90, "4": 115 },
+      "features": ["Reserved day and time", "1-on-1 coaching every session", "Distance and progress tracked every session", "Best fit for real fitness results"],
+      "button": "Choose Stride"
+    },
+    {
+      "id": "sprint", "name": "Sprint", "cadence": "2 to 4 times a week", "perWeek": [2, 3, 4], "runs": 8,
+      "perSession": { "1": 50, "2": 70, "3": 85, "4": 110 },
+      "features": ["Reserved day and time", "1-on-1 coaching every session", "Distance and progress tracked every session", "Lowest per-session rate we offer"],
+      "button": "Go all-in with Sprint"
+    }
+  ],
+  "billingOptions": ["Every week", "Every 2 weeks", "Every 4 weeks"],
+  "questions": [
+    { "q": "What’s the actual difference between Trot, Stride, and Sprint?", "a": "It’s session frequency, not session quality: every plan gets the same 1-on-1 coaching. Trot is every two weeks, a low-commitment way to start. Stride is weekly, the pace most dogs need for real conditioning. Sprint is for dogs that need frequent structured exercise, and you pick 2, 3, or 4 sessions a week." },
+    { "q": "How does billing work?", "a": "Billing options are available every 1, 2, or 4 weeks on all plans; pick whichever matches how you budget." },
+    { "q": "Can I change plans later?", "a": "Yes, you can move up or down a tier, or adjust your Sprint frequency, at any time. Changes take effect from your next billing cycle." },
+    { "q": "What if I need to pause or skip a week?", "a": "Life happens. Reach out ahead of time and we’ll work with you to reschedule rather than lose the session." },
+    { "q": "Does the price change if I have more than one dog?", "a": "Yes, every plan is priced per household. Use the dog-count selector above to see exact pricing for 1 to 4 dogs." }
+  ]
+}

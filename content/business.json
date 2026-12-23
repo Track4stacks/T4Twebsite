@@ -1,0 +1,23 @@
+{
+  "name": "Tracks 4 Treats Mobile Dog Gym",
+  "shortName": "Tracks 4 Treats",
+  "url": "https://tracks4treats.com",
+  "email": "run@tracks4treats.com",
+  "phone": "(832) 542-3259",
+  "phoneLink": "+18325423259",
+  "bookingUrl": "https://tracks4treats.setmore.com/tracks4treats",
+  "hours": [
+    { "days": "Monday–Friday", "time": "4:30 PM–10 PM", "schema": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "16:30", "closes": "22:00" },
+    { "days": "Saturday–Sunday", "time": "8:30 AM–10 PM", "schema": ["Saturday", "Sunday"], "opens": "08:30", "closes": "22:00" }
+  ],
+  "social": {
+    "Instagram": "https://www.instagram.com/tracks4treats/",
+    "Facebook": "https://www.facebook.com/Tracks4Treats/",
+    "TikTok": "https://www.tiktok.com/@tracks4treats"
+  },
+  "areas": ["Austin", "Leander", "Round Rock", "Georgetown", "Hutto", "Manor", "Elgin", "Del Valle", "Manchaca"],
+  "mapEmbed": "https://www.google.com/maps/d/embed?mid=1sHcqGWER4TK43p97bA6iMHAdmaCbDO0&ehbc=2E312F",
+  "mapLink": "https://www.google.com/maps/d/viewer?mid=1sHcqGWER4TK43p97bA6iMHAdmaCbDO0",
+  "tracking": { "googleAnalytics": "G-FHVR548489", "facebookPixel": "1061740909350996" },
+  "formEndpoint": ""
+}

@@ -1,0 +1,10 @@
+{
+  "heroVideo": { "src": "/assets/video/hero.mp4", "poster": "/assets/video/hero-poster.jpg", "alt": "Dogs running on a dog-powered treadmill inside the van" },
+  "van": { "src": "/assets/photos/van.jpg", "alt": "The Tracks 4 Treats mobile dog gym van", "w": 1600, "h": 1047 },
+  "insideVan": { "src": "/assets/photos/inside-van.jpg", "alt": "Two dog-powered treadmills with harnesses inside the van", "w": 1400, "h": 1509 },
+  "review": { "src": "/assets/photos/two-dogs.jpg", "alt": "Two happy dogs in harnesses looking up at the camera", "w": 1400, "h": 1121 },
+  "journey": { "src": "/assets/photos/husky.jpg", "alt": "A husky trotting on the dog-powered treadmill", "w": 900, "h": 1595 },
+  "about": { "src": "/assets/photos/black-white-dog.jpg", "alt": "A smiling white and black dog in a harness on the treadmill", "w": 900, "h": 1596 },
+  "aboutSecond": { "src": "/assets/photos/shepherd.jpg", "alt": "A shepherd on the treadmill with its tongue out", "w": 900, "h": 1626 },
+  "article": { "src": "/assets/photos/cream-dog.jpg", "alt": "A cream-colored dog walking on the treadmill", "w": 900, "h": 1509 }
+}

@@ -1,0 +1,10 @@
+<div class="price-grid">
+{% for s in pricing.sessions %}
+  <article class="price-card{% if loop.first %} featured{% endif %}">
+    <h3>{{ s.label }}</h3>
+    <p class="price">${{ s.price }}<span> / visit</span></p>
+    <p>{{ s.length }}</p>
+    <a class="button{% if not loop.first %} outline{% endif %}" href="{{ business.bookingUrl }}">Book for {{ s.label }}</a>
+  </article>
+{% endfor %}
+</div>

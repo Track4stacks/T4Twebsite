@@ -1,0 +1,11 @@
+---
+layout: base.njk
+permalink: /linktree/
+title: Links | Tracks 4 Treats Mobile Dog Gym
+description: Book a run, see plans, and follow Tracks 4 Treats.
+bare: true
+bodyClass: links
+---
+<main id="main"><img src="/assets/badge.png" alt="Tracks 4 Treats" width="420" height="489"><h1>Tracks 4 Treats</h1><p>Austin’s mobile dog gym</p>
+<a class="button" href="{{ business.bookingUrl }}">Book now</a><a class="button outline" href="/plans/">Subscriptions</a><a class="button outline" href="/">Website</a>
+{% for name, link in business.social %}<a class="button outline" href="{{ link }}">{{ name }}</a>{% endfor %}</main>
