@@ -362,7 +362,7 @@ details p { max-width: 38em; padding: 0 26px 24px; margin: 0; }
   .hero .hero-snap { left: -8px; bottom: 6px; width: 36%; }
   .video-toggle { right: 0; bottom: 14px; }
   .hero .deco.left { top: auto; bottom: 14vw; }
-  .section.book-band .deco.left { left: auto; right: calc(var(--deco) * -.4); bottom: 24vw; }
+  .section.book-band .deco.left { left: auto; right: calc(var(--deco) * -.4); bottom: 8vw; }
   .split, .faq-list, .with-photo, .map-split { grid-template-columns: 1fr; gap: 44px; }
   .faq-list { gap: 14px; }
   .with-photo { --foot: 40px; }
@@ -397,6 +397,7 @@ details p { max-width: 38em; padding: 0 26px 24px; margin: 0; }
   .map { height: 360px; border-radius: 40px 120px 40px 40px; }
   .contact-snap { display: none; }
   .book-band { flex-direction: column; align-items: flex-start; gap: 26px; }
+  .book-band > div p:last-child { max-width: 17em; }
   .footer { padding-bottom: 110px; }
   .mobile-book { position: fixed; inset: auto 0 0; z-index: 15; display: flex; align-items: center; justify-content: space-between; padding: 10px 6vw max(10px, env(safe-area-inset-bottom)); background: var(--espresso); color: var(--cream); font-weight: 600; }
   .mobile-book[hidden] { display: none; }
