@@ -192,14 +192,16 @@ blockquote { margin: 0; }
 .flip { position: relative; z-index: 1; }
 .flip-track { display: flex; gap: 26px; margin: 0; padding: 6px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 46px; }
 .flip-track::-webkit-scrollbar { display: none; }
-.flip-card { flex: 0 0 calc(50% - 13px); display: grid; grid-template-columns: 42% 1fr; scroll-snap-align: start; scroll-margin-left: 6px; border-radius: 40px; overflow: hidden; background: var(--white); }
+.flip-card { flex: 0 0 calc(50% - 13px); display: grid; grid-template-columns: 1fr 1fr; scroll-snap-align: start; scroll-margin-left: 6px; border-radius: 40px; overflow: hidden; background: var(--white); }
 .flip-card img { width: 100%; height: 100%; min-height: 380px; object-fit: cover; object-position: center 35%; }
-.flip-card.wide-photo { grid-template-columns: 58% 1fr; }
-.flip-card.wide-photo img { object-position: center; }
-.flip-card blockquote { align-self: center; padding: 30px 30px 26px; }
-.flip-card blockquote p { font: 700 24px/1.18 var(--display); color: var(--chocolate); margin-bottom: 14px; }
-@media (min-width: 1201px) { .flip-card.wide-photo blockquote { padding-inline: 24px 18px; } .flip-card.wide-photo blockquote p { font-size: 21px; } }
-@media (max-width: 1200px) { .flip-card { flex-basis: 100%; } }
+.flip-card blockquote { align-self: center; padding: 28px 24px 24px 28px; }
+.flip-card blockquote p { font: 700 22px/1.2 var(--display); color: var(--chocolate); margin-bottom: 14px; }
+@media (max-width: 1200px) {
+  .flip-card { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .flip-card img { min-height: 0; height: auto; aspect-ratio: .95; }
+  .flip-card blockquote { align-self: start; padding: 26px 26px 24px; }
+}
+@media (max-width: 560px) { .flip-card { flex-basis: 100%; } }
 .flip-controls:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 20px; margin-top: 26px; }
 .flip-controls p { margin: 0; min-width: 7em; text-align: center; font-weight: 700; }
 .flip-controls button { width: 54px; height: 54px; display: grid; place-items: center; border: 0; border-radius: var(--blob); background: var(--chocolate); cursor: pointer; }
@@ -422,9 +424,6 @@ details p { max-width: 38em; padding: 0 26px 24px; margin: 0; }
   .form { border-radius: 30px; }
   .map { height: 360px; border-radius: 40px 120px 40px 40px; }
   .story .story-second { width: 42%; margin: -70px 2% 0 auto; }
-  .flip-card, .flip-card.wide-photo { flex-basis: 100%; grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-  .flip-card img { min-height: 0; height: auto; aspect-ratio: 1.1; }
-  .flip-card blockquote { align-self: start; padding: 26px 26px 24px; }
   .contact-snap { display: none; }
   .book-band { flex-direction: column; align-items: flex-start; gap: 26px; }
   .book-band > div p:last-child { max-width: 17em; }

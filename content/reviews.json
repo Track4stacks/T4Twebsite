@@ -3,12 +3,12 @@
   "rating": "5.0",
   "link": "https://www.google.com/maps/search/?api=1&query=Tracks+4+Treats+Mobile+Dog+Gym+Austin+TX",
   "flip": [
+    { "quote": "My dog is very skittish at first but Curtis was amazing as all the reviews suggest! We are repeat customers, and will continue to be.", "name": "Brittany Riley", "stars": 5, "photo": "/assets/reviews/brittany.jpg", "alt": "A black dog in a harness trotting on the treadmill" },
     { "quote": "That tail starts going when she sees the van pull up out front. She LOVES it!", "name": "Anderson William", "stars": 5, "photo": "/assets/reviews/anderson.jpg", "alt": "A tan dog trotting on the treadmill" },
     { "quote": "Within minutes she was happy and trotting along on the treadmill. We will definitely be calling again.", "name": "John Johnston", "stars": 5, "photo": "/assets/reviews/john.jpg", "alt": "A black and tan shepherd walking on the treadmill" },
     { "quote": "She runs like a boss and naps like she’s all worn out after her run and is so happy!", "name": "Kaulean Harmon", "stars": 5, "photo": "/assets/reviews/kaulean.jpg", "alt": "A white dog with black patches walking on the treadmill" },
     { "quote": "He took our Belgian Malinois and walked him thru gaining confidence on the treadmill.", "name": "J.W. Freiermuth", "stars": 5, "photo": "/assets/reviews/jw.jpg", "alt": "A Belgian Malinois standing on the treadmill with its tongue out" },
-    { "quote": "My dog is very skittish at first but Curtis was amazing as all the reviews suggest! We are repeat customers, and will continue to be.", "name": "Brittany Riley", "stars": 5, "photo": "/assets/reviews/brittany.jpg", "alt": "A black dog in a harness trotting on the treadmill" },
-    { "quote": "My dogs LOVED this. It was so fun to watch them figure out the treadmills and they just had the best time.", "name": "Mandy Ward", "stars": 5, "photo": "/assets/reviews/mandy.jpg", "alt": "Two dogs side by side on their own treadmills", "wide": true },
+    { "quote": "My dogs LOVED this. It was so fun to watch them figure out the treadmills and they just had the best time.", "name": "Mandy Ward", "stars": 5, "photo": "/assets/reviews/mandy.jpg", "alt": "Two dogs side by side on their own treadmills" },
     { "quote": "They picked up on the concept very quickly and got so much energy out in just a little bit of time.", "name": "Celeste Alfonso", "stars": 5, "photo": "/assets/reviews/celeste.jpg", "alt": "A speckled dog walking on the treadmill" }
   ],
   "more": [
