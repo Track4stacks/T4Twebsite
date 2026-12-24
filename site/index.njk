@@ -59,7 +59,7 @@ ribbon: cream
   </div>
   <div class="flip" data-flip>
     <ul class="flip-track" tabindex="0" aria-label="Customer reviews">{% for r in reviews.flip %}
-      <li class="flip-card"><img src="{{ r.photo }}" alt="{{ r.alt }}" width="720" height="900" loading="lazy">
+      <li class="flip-card{% if r.wide %} wide-photo{% endif %}"><img src="{{ r.photo }}" alt="{{ r.alt }}" width="720" height="900" loading="lazy">
         <blockquote>{{ stars(r.stars) }}<p>“{{ r.quote }}”</p><footer>{{ r.name }}, Google review</footer></blockquote></li>{% endfor %}
     </ul>
     <div class="flip-controls" hidden><button type="button" data-step="-1" aria-label="Previous review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><p aria-live="polite" data-count></p><button type="button" data-step="1" aria-label="Next review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
