@@ -14,7 +14,7 @@ band: true
 </section>
 {% wave "mustard", "coral", "cream", 4 %}
 <section class="section cream split story">
-  <div class="story-photo">{{ snap(photos.finn, "tilt-left blob-coral", false) }}</div>
+  <div class="story-photo">{{ snap(photos.story, "tilt-left blob-coral", false) }}{{ snap(photos.finn, "tilt-right story-second", false) }}</div>
   <div>
     <h2>{{ me.heading }}</h2>
     {% for p in me.story %}<p{% if loop.first %} class="story-open"{% endif %}>{{ p }}</p>

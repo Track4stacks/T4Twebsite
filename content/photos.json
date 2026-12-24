@@ -10,5 +10,6 @@
   "heroSnap": { "src": "/assets/photos/brown-dog.jpg", "alt": "A brown dog licking its lips mid-stride on the treadmill", "w": 900, "h": 1596 },
   "howItWorks": { "src": "/assets/photos/pointer.jpg", "alt": "A brown pointer grinning on the treadmill, tongue out", "w": 900, "h": 1593 },
   "notFound": { "src": "/assets/photos/doodle.jpg", "alt": "A curly golden dog standing on the treadmill", "w": 900, "h": 1600 },
+  "story": { "src": "/assets/photos/finn-kayak.jpg", "alt": "A smiling person in a sun hat sitting on a kayak on the river with a brown and white dog", "w": 838, "h": 1117 },
   "finn": { "src": "/assets/photos/finn-longhorn.jpg", "alt": "Finn, a brown and white dog, smiling with his tongue out in a field while a longhorn looks on", "w": 600, "h": 800 }
 }
