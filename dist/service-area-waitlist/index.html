@@ -43,7 +43,7 @@
   <svg class="deco right low" viewBox="0 0 300 300" aria-hidden="true" focusable="false"><path class="f-coral" d="M36 168C22 84 88 18 172 24S288 96 278 172 206 284 132 276 46 244 36 168Z"/><g class="ring-shift"><g class="rings"><path d="M150 16C76 18 18 78 20 152S84 284 156 280 282 216 280 142 224 14 150 16Z"/><path d="M168 30C92 24 34 74 34 146S82 272 152 274 270 220 272 150 240 36 168 30Z"/></g></g></svg>
   <h1>Service area waitlist</h1><p class="lead">Not seeing your area on our current route? Join our waitlist and we’ll be the first to reach out when we expand into your neighborhood.</p></section>
 <svg class="wave mustard " viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="f-coral" d="M0 60C240 110 420 120 700 60S1220 10 1440 70V202H0Z"/><path class="f-cream" d="M0 74C260 150 470 140 720 100S1230 50 1440 104V202H0Z"/></svg>
-<section class="section cream form-section"><form class="form" data-form="waitlist" data-form-url="" novalidate>
+<section class="section cream form-section"><form class="form" data-form="waitlist" data-form-url="https://api.web3forms.com/submit" data-form-key="" novalidate>
   <p class="form-note">All fields are required.</p>
   <label for="w-name">Full name<input id="w-name" name="name" autocomplete="name" required></label>
   <div class="two"><label for="w-email">Email<input id="w-email" name="email" type="email" autocomplete="email" required></label>
@@ -52,6 +52,7 @@
   <div class="two"><label for="w-state">State<input id="w-state" name="state" autocomplete="address-level1" value="TX" required></label>
   <label for="w-zip">Zip code<input id="w-zip" name="zip" autocomplete="postal-code" inputmode="numeric" required></label></div>
   <button class="button" type="submit">Join the waitlist</button>
+  <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
   <p class="form-status" role="status"></p>
 </form>
 </section>

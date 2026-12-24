@@ -20,7 +20,12 @@
   "mapEmbed": "https://www.google.com/maps/d/embed?mid=1sHcqGWER4TK43p97bA6iMHAdmaCbDO0&ehbc=2E312F",
   "mapLink": "https://www.google.com/maps/d/viewer?mid=1sHcqGWER4TK43p97bA6iMHAdmaCbDO0",
   "tracking": { "googleAnalytics": "G-FHVR548489", "facebookPixel": "1061740909350996" },
-  "formEndpoint": "",
+  "formEndpoint": "https://api.web3forms.com/submit",
+  "formKeys": {
+    "contact": "",
+    "waitlist": "",
+    "subscription": ""
+  },
   "formRecipients": {
     "contact": "run@tracks4treats.com",
     "waitlist": "run@tracks4treats.com",

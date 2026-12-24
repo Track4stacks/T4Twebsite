@@ -13,12 +13,13 @@ description: Call, email, or send a message to Tracks 4 Treats, Austin’s mobil
   <div><h2>Call or <span class="swoosh">email</span></h2><p class="contact-lines"><a href="tel:{{ business.phoneLink }}">{{ business.phone }}</a><br><a href="mailto:{{ business.email }}">{{ business.email }}</a></p>
   <dl class="hours">{% for h in business.hours %}<div><dt>{{ h.days }}</dt><dd>{{ h.time }}</dd></div>{% endfor %}</dl>
   {{ snap(photos.article, "tilt-left blob-mustard contact-snap") }}</div>
-  <form class="form" data-form="contact" data-form-url="{{ business.formEndpoint }}" novalidate>
+  <form class="form" data-form="contact" data-form-url="{{ business.formEndpoint }}" data-form-key="{{ business.formKeys.contact }}" novalidate>
     <label for="c-name">Name<input id="c-name" name="name" autocomplete="name" required></label>
     <label for="c-email">Email<input id="c-email" name="email" type="email" autocomplete="email" required></label>
     <label for="c-phone">Phone number<input id="c-phone" name="phone" type="tel" autocomplete="tel" required></label>
     <label for="c-message">Message<textarea id="c-message" name="message" rows="5" required></textarea></label>
     <button class="button" type="submit">Send message</button>
-    <p class="form-status" role="status"></p>
+    <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+  <p class="form-status" role="status"></p>
   </form>
 </section>

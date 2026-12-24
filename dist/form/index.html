@@ -47,13 +47,14 @@
   <div><h2>Call or <span class="swoosh">email</span></h2><p class="contact-lines"><a href="tel:+18325423259">(832) 542-3259</a><br><a href="mailto:run@tracks4treats.com">run@tracks4treats.com</a></p>
   <dl class="hours"><div><dt>Monday–Friday</dt><dd>4:30 PM–10 PM</dd></div><div><dt>Saturday–Sunday</dt><dd>8:30 AM–10 PM</dd></div></dl>
   <div class="snap tilt-left blob-mustard contact-snap"><img src="/assets/photos/cream-dog.jpg" alt="A cream-colored dog walking on the treadmill" width="900" height="1509" loading="lazy"></div></div>
-  <form class="form" data-form="contact" data-form-url="" novalidate>
+  <form class="form" data-form="contact" data-form-url="https://api.web3forms.com/submit" data-form-key="" novalidate>
     <label for="c-name">Name<input id="c-name" name="name" autocomplete="name" required></label>
     <label for="c-email">Email<input id="c-email" name="email" type="email" autocomplete="email" required></label>
     <label for="c-phone">Phone number<input id="c-phone" name="phone" type="tel" autocomplete="tel" required></label>
     <label for="c-message">Message<textarea id="c-message" name="message" rows="5" required></textarea></label>
     <button class="button" type="submit">Send message</button>
-    <p class="form-status" role="status"></p>
+    <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+  <p class="form-status" role="status"></p>
   </form>
 </section>
 

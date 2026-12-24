@@ -10,7 +10,7 @@ script: plans.js
   <h1>Start your plan</h1><p class="lead">Tell us about you and your dog. We’ll follow up to find the days and times that work best for you.</p></section>
 {% wave "choc", "mustard", "cream", 1 %}
 <section class="section cream form-section" id="signup" data-plans='{{ pricing.plans | dump | escape }}'>
-<form class="form" data-form="subscription" data-form-url="{{ business.formEndpoint }}" data-next="/thank-you/" novalidate>
+<form class="form" data-form="subscription" data-form-url="{{ business.formEndpoint }}" data-form-key="{{ business.formKeys.subscription }}" data-next="/thank-you/" novalidate>
   <p class="form-note">All fields are required unless marked optional.</p>
   <h2>Your plan</h2>
   <div class="two"><label for="s-plan">Plan<select id="s-plan" name="plan">{% for p in pricing.plans %}<option value="{{ p.id }}">{{ p.name }}: {{ p.cadence | lower }}</option>{% endfor %}</select></label>
@@ -35,6 +35,7 @@ script: plans.js
   <fieldset><legend>Would you like to sign up for our newsletter?</legend><label><input type="radio" name="newsletter" value="No" required> No</label><label><input type="radio" name="newsletter" value="Yes"> Yes</label></fieldset>
   <label class="check"><input type="checkbox" name="terms" value="Agreed" required><span>I agree to the <a href="/policies/">terms and policies</a>.</span></label>
   <button class="button" type="submit">Send my plan request</button>
+  <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
   <p class="form-status" role="status"></p>
 </form>
 </section>

@@ -12,6 +12,7 @@ export default function (config) {
   shapes(config);
   config.addWatchTarget('content');
   config.addPassthroughCopy({ 'site/assets': 'assets' });
+  if (!process.env.PREVIEW) config.addPassthroughCopy({ 'site/.htaccess': '.htaccess', 'site/robots.txt': 'robots.txt' });
   config.addGlobalData('year', () => new Date().getFullYear());
 
   // A preview build uses relative links to index.html files, so it works in any folder.

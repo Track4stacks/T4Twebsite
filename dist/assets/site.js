@@ -71,7 +71,8 @@ if (bar) {
   document.querySelectorAll('form, .book-band').forEach(el => watcher.observe(el));
 }
 
-// Forms. They send to business.json's formEndpoint; until that is set, nothing is sent.
+// Forms. They send through Web3Forms, using the keys in business.json. A form without a key sends nothing.
+const formSubjects = { contact: 'New website message', waitlist: 'New waitlist request', subscription: 'New plan request' };
 document.querySelectorAll('form[data-form]').forEach(form => {
   const status = form.querySelector('.form-status');
   const say = (text, error) => { status.textContent = text; status.classList.toggle('error', Boolean(error)); };
@@ -86,7 +87,7 @@ document.querySelectorAll('form[data-form]').forEach(form => {
       first.focus();
       return;
     }
-    if (!form.dataset.formUrl) {
+    if (!form.dataset.formKey) {
       say('This is a preview, so nothing was sent.');
       return;
     }
@@ -96,8 +97,12 @@ document.querySelectorAll('form[data-form]').forEach(form => {
     try {
       const body = new FormData(form);
       body.set('form', form.dataset.form);
+      body.set('access_key', form.dataset.formKey);
+      body.set('subject', formSubjects[form.dataset.form]);
+      body.set('from_name', 'Tracks 4 Treats website');
       const response = await fetch(form.dataset.formUrl, { method: 'POST', body, headers: { Accept: 'application/json' } });
-      if (!response.ok) throw new Error(response.status);
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.success === false) throw new Error(result.message || response.status);
       if (form.dataset.next) { location.href = form.dataset.next; return; }
       form.reset();
       say('Thank you! We’ll be in touch soon.');

@@ -43,7 +43,7 @@
   <h1>Start your plan</h1><p class="lead">Tell us about you and your dog. We’ll follow up to find the days and times that work best for you.</p></section>
 <svg class="wave choc " viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="f-mustard" d="M0 96C170 10 330 0 540 58S930 176 1130 120 1370 6 1440 22V202H0Z"/><path class="f-cream" d="M0 70C200 40 360 74 590 132S1010 200 1190 160 1390 78 1440 92V202H0Z"/></svg>
 <section class="section cream form-section" id="signup" data-plans='[{&quot;id&quot;:&quot;trot&quot;,&quot;name&quot;:&quot;Trot&quot;,&quot;cadence&quot;:&quot;Every other week&quot;,&quot;runs&quot;:2,&quot;perSession&quot;:{&quot;1&quot;:60,&quot;2&quot;:80,&quot;3&quot;:95,&quot;4&quot;:120},&quot;features&quot;:[&quot;Reserved day and time&quot;,&quot;Same 20–30 minute 1-on-1 session&quot;,&quot;Easiest way to try recurring&quot;,&quot;Cancel anytime&quot;],&quot;button&quot;:&quot;Start with Trot&quot;},{&quot;id&quot;:&quot;stride&quot;,&quot;name&quot;:&quot;Stride&quot;,&quot;cadence&quot;:&quot;Weekly&quot;,&quot;runs&quot;:4,&quot;popular&quot;:true,&quot;perSession&quot;:{&quot;1&quot;:55,&quot;2&quot;:75,&quot;3&quot;:90,&quot;4&quot;:115},&quot;features&quot;:[&quot;Reserved day and time&quot;,&quot;1-on-1 coaching every session&quot;,&quot;Distance and progress tracked every session&quot;,&quot;Best fit for real fitness results&quot;],&quot;button&quot;:&quot;Choose Stride&quot;},{&quot;id&quot;:&quot;sprint&quot;,&quot;name&quot;:&quot;Sprint&quot;,&quot;cadence&quot;:&quot;2 to 4 times a week&quot;,&quot;perWeek&quot;:[2,3,4],&quot;runs&quot;:8,&quot;perSession&quot;:{&quot;1&quot;:50,&quot;2&quot;:70,&quot;3&quot;:85,&quot;4&quot;:110},&quot;features&quot;:[&quot;Reserved day and time&quot;,&quot;1-on-1 coaching every session&quot;,&quot;Distance and progress tracked every session&quot;,&quot;Lowest per-session rate we offer&quot;],&quot;button&quot;:&quot;Go all-in with Sprint&quot;}]'>
-<form class="form" data-form="subscription" data-form-url="" data-next="/thank-you/" novalidate>
+<form class="form" data-form="subscription" data-form-url="https://api.web3forms.com/submit" data-form-key="" data-next="/thank-you/" novalidate>
   <p class="form-note">All fields are required unless marked optional.</p>
   <h2>Your plan</h2>
   <div class="two"><label for="s-plan">Plan<select id="s-plan" name="plan"><option value="trot">Trot: every other week</option><option value="stride">Stride: weekly</option><option value="sprint">Sprint: 2 to 4 times a week</option></select></label>
@@ -68,6 +68,7 @@
   <fieldset><legend>Would you like to sign up for our newsletter?</legend><label><input type="radio" name="newsletter" value="No" required> No</label><label><input type="radio" name="newsletter" value="Yes"> Yes</label></fieldset>
   <label class="check"><input type="checkbox" name="terms" value="Agreed" required><span>I agree to the <a href="/policies/">terms and policies</a>.</span></label>
   <button class="button" type="submit">Send my plan request</button>
+  <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
   <p class="form-status" role="status"></p>
 </form>
 </section>
