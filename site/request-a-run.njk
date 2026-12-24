@@ -1,0 +1,44 @@
+---
+layout: base.njk
+permalink: /request-a-run/
+title: Request a Run | Tracks 4 Treats Mobile Dog Gym
+description: Tell us about your dog and when you’d like a run. We’ll find a time that fits our Austin route, or add you to our openings list.
+---
+{% macro choices(type, name, options, required) %}{% for o in options %}<label><input type="{{ type }}" name="{{ name }}" value="{{ o }}"{% if required and type == "radio" and loop.first %} required{% endif %}> {{ o }}</label>{% endfor %}{% endmacro %}
+{% wave "choc", "coral", "mustard", 4, "under-header" %}
+<section class="page-head mustard">
+  {% deco "right low", "coral" %}
+  <h1>Request a run</h1><p class="lead">{{ request.intro }}</p></section>
+{% wave "mustard", "coral", "cream", 4 %}
+<section class="section cream form-section">
+<form class="form" data-form="request" data-form-url="{{ business.formEndpoint }}" data-form-key="{{ business.formKeys.request }}" data-next="/request-a-run/thanks/" novalidate>
+  <p class="form-note">All fields are required unless marked optional.</p>
+  <h2>You</h2>
+  <label for="r-name">Your name<input id="r-name" name="name" autocomplete="name" required></label>
+  <div class="two"><label for="r-phone">Mobile phone<input id="r-phone" name="Mobile phone" type="tel" autocomplete="tel" required></label>
+  <label for="r-email">Email<input id="r-email" name="email" type="email" autocomplete="email" required></label></div>
+  <label for="r-zip">Zip code<input id="r-zip" name="Zip code" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" data-error="Please enter your 5-digit zip code." required></label>
+  <label for="r-address">Street address (optional)<input id="r-address" name="Street address" autocomplete="street-address" aria-describedby="r-address-help"><span class="help" id="r-address-help">Helps us plan the route.</span></label>
+  <h2>Your dog(s)</h2>
+  <fieldset class="chips"><legend>How many dogs?</legend>{{ choices("radio", "How many dogs", request.dogs, true) }}</fieldset>
+  <div class="two"><label for="r-names">Dog name(s)<input id="r-names" name="Dog names" required></label>
+  <label for="r-breed">Breed or mix<input id="r-breed" name="Breed or mix" required></label></div>
+  <fieldset class="chips"><legend>Size</legend>{{ choices("radio", "Size", request.sizes, true) }}</fieldset>
+  <fieldset class="chips"><legend>Age (optional)</legend>{{ choices("radio", "Age", request.ages) }}</fieldset>
+  <fieldset class="chips"><legend>Energy level (optional)</legend>{{ choices("radio", "Energy level", request.energy) }}</fieldset>
+  <fieldset class="chips"><legend>Treadmill experience (optional)</legend>{{ choices("radio", "Treadmill experience", request.experience) }}</fieldset>
+  <h2>Schedule</h2>
+  <p id="r-times-help">{{ request.timesHelp }}</p>
+  <fieldset class="chips" data-pick-one aria-describedby="r-times-help" data-error="Please pick at least one day."><legend>Days that could work</legend>{{ choices("checkbox", "Days that could work", request.days) }}</fieldset>
+  <fieldset class="chips" data-pick-one aria-describedby="r-times-help" data-error="Please pick at least one time."><legend>Times that could work</legend>{{ choices("checkbox", "Times that could work", request.times) }}</fieldset>
+  <fieldset class="chips"><legend>How often?</legend>{{ choices("radio", "How often", request.frequency, true) }}</fieldset>
+  <div><label for="r-start">Earliest start (optional)<input id="r-start" name="Earliest start" type="date" data-from-today></label>
+  <label class="check"><input type="checkbox" name="As soon as possible" value="Yes"><span>As soon as possible</span></label></div>
+  <label for="r-notes">Anything we should know? (optional)<textarea id="r-notes" name="Anything we should know" rows="4" aria-describedby="r-notes-help"></textarea><span class="help" id="r-notes-help">{{ request.notesHelp }}</span></label>
+  <label for="r-source">How did you hear about us? (optional)<select id="r-source" name="How did you hear about us"><option value="">Choose one</option>{% for o in request.sources %}<option>{{ o }}</option>{% endfor %}</select></label>
+  <label class="check"><input type="checkbox" name="OK to contact" value="Yes" data-error="Please check this box so we can reply." required><span>{{ request.consent }}</span></label>
+  <button class="button" type="submit">Send my request</button>
+  <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+  <p class="form-status" role="status"></p>
+</form>
+</section>

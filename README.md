@@ -35,11 +35,11 @@ Between sections, `{% wave "cream", "mustard", "choc", 1 %}` draws a wave: the c
 
 ## Page addresses
 
-Pages keep the addresses they have on the current WordPress site, so search results and old links continue to work. That is why the About page is at `/mobile-dog-gym-austin/` and Contact is at `/form/`. New pages: `/how-it-works/` and `/faqs/`.
+Pages keep the addresses they have on the current WordPress site, so search results and old links continue to work. That is why the About page is at `/mobile-dog-gym-austin/` and Contact is at `/form/`. New pages: `/request-a-run/`, `/how-it-works/` and `/faqs/`.
 
 ## Before launch
 
-- **Forms do not send yet.** They are set up for [Web3Forms](https://web3forms.com). Paste each form's access key under `formKeys` in `content/business.json` and rebuild. The contact and waitlist key should deliver to run@tracks4treats.com, and the subscription key to Plans@tracks4treats.com; the inbox is chosen in Web3Forms, not here (`formRecipients` is only a note). Access keys are public by design. Until a form has a key, it says that nothing was sent. The subscription form collects home addresses and dog health details, so set a short data retention in Web3Forms.
+- **Forms do not send yet.** They are set up for [Web3Forms](https://web3forms.com). Paste each form's access key under `formKeys` in `content/business.json` and rebuild. The request and contact keys should deliver to run@tracks4treats.com (one key can be used for both), and the subscription key to Plans@tracks4treats.com; the inbox is chosen in Web3Forms, not here (`formRecipients` is only a note). Access keys are public by design. Until a form has a key, it says that nothing was sent. The forms collect home addresses and dog health details, so set a short data retention in Web3Forms.
 - Publish the `dist/` folder. `site/.htaccess` handles redirects from old addresses, the 404 page, and keeping test copies out of search engines.
 - Google Analytics and the Facebook pixel run only on https://tracks4treats.com.
 

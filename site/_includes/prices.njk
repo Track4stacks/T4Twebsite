@@ -4,7 +4,7 @@
     <h3>{{ s.label }}</h3>
     <p class="price">${{ s.price }}<span> / visit</span></p>
     <p>{{ s.length }}</p>
-    <a class="button{% if not loop.first %} outline{% endif %}" href="{{ business.bookingUrl }}">Book for {{ s.label }}</a>
+    <a class="button{% if not loop.first %} outline{% endif %}" href="/request-a-run/?dogs={{ s.dogs }}">{{ request.button }}<span class="hidden-text"> for {{ s.label }}</span></a>
   </article>
 {% endfor %}
 </div>

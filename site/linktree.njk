@@ -2,7 +2,7 @@
 layout: base.njk
 permalink: /linktree/
 title: Links | Tracks 4 Treats Mobile Dog Gym
-description: Book a run, see plans, and follow Tracks 4 Treats.
+description: Request a run, see plans, and follow Tracks 4 Treats.
 bare: true
 bodyClass: links
 ---
@@ -12,6 +12,6 @@ bodyClass: links
 <div class="badge-circle"><img src="/assets/badge.png" alt="Tracks 4 Treats" width="420" height="489"></div>
 <h1><span class="line">{{ business.slogan.ask }}</span> <span class="line">{{ business.slogan.answer }}</span></h1><p class="groove">{{ business.slogan.groove }}</p><p>Tracks 4 Treats, Austin’s mobile dog gym</p>
 <div class="link-list">
-<a class="button" href="{{ business.bookingUrl }}">Book now</a><a class="button outline" href="/plans/">Subscriptions</a><a class="button outline" href="/">Website</a>
+<a class="button" href="/request-a-run/">{{ request.button }}</a><a class="button outline" href="/plans/">Subscriptions</a><a class="button outline" href="/">Website</a>
 {% for name, link in business.social %}<a class="button outline" href="{{ link }}">{{ name }}</a>{% endfor %}</div></main>
 {% wave "cream", "mustard", "choc", 1 %}

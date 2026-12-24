@@ -16,6 +16,6 @@
   ]},
   { "group": "Where we go", "items": [
     { "q": "What areas do you serve?", "a": "Austin and surrounding cities, including Leander, Round Rock, Georgetown, and Hutto.", "link": "/services-areas/", "linkText": "See the map" },
-    { "q": "What if I’m outside your service area?", "a": "We’re always looking to grow. Join the waitlist and we’ll reach out as soon as we can serve your neighborhood.", "link": "/service-area-waitlist/", "linkText": "Join the waitlist" }
+    { "q": "What if I’m outside your service area?", "a": "We’re always looking to grow. Send us a request with your zip code, and we’ll let you know when we reach you.", "link": "/request-a-run/", "linkText": "Request a run" }
   ]}
 ]

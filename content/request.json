@@ -1,0 +1,18 @@
+{
+  "button": "Request a run",
+  "intro": "Tell us about you and your dog, and when you’d like a run. Curtis will reach out with a time that fits our route, or add you to our openings list.",
+  "dogs": ["1", "2", "3 or more"],
+  "sizes": ["Small (under 25 lb)", "Medium (25–50 lb)", "Large (50–90 lb)", "Extra large (90 lb+)"],
+  "ages": ["Under 1 year", "1–7 years", "8+ years"],
+  "energy": ["Low", "Medium", "High", "Bounces off the walls"],
+  "experience": ["None", "A little", "Regular"],
+  "timesHelp": "Pick every day and time that could work for you. These are preferences, not booked times. We’ll use them to find you a spot on our route.",
+  "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+  "times": ["Early morning (6–9 am)", "Morning (9 am–12 pm)", "Midday (12–3 pm)", "Afternoon (3–6 pm)", "Evening (6–9 pm)"],
+  "frequency": ["One-time try", "Weekly", "2–3 times a week", "Not sure yet"],
+  "notesHelp": "Behavior, health or anything about your dog we should know. Please don’t upload or paste medical records.",
+  "sources": ["Google", "Instagram", "Facebook", "TikTok", "Friend or neighbor", "Vet or groomer", "Saw the van", "Other"],
+  "consent": "It’s OK for Tracks 4 Treats to contact me by text or email about my request and future openings.",
+  "thanksTitle": "Thanks! Your request is in.",
+  "thanks": "This is a request, not a confirmed booking yet. Curtis will reach out with a time that fits, or add you to our openings list and let you know when a spot opens."
+}

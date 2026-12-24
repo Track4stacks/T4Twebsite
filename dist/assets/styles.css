@@ -260,6 +260,17 @@ input:not([type=radio], [type=checkbox]), select, textarea { display: block; wid
 .form legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
 .form fieldset label { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-right: 28px; font-weight: 400; }
 .quiz fieldset label { display: flex; margin: 0; }
+.field > label:not(.check) { display: block; }
+.help { display: block; margin-top: 6px; font-size: 16px; font-weight: 400; }
+.field-error { margin: 8px 0 0; color: var(--coral-dark); font-weight: 700; font-size: 16px; }
+.form .chips label { margin: 0 8px 10px 0; padding: 8px 18px 8px 12px; border: 2px solid var(--chocolate); border-radius: 999px; cursor: pointer; }
+.form .chips label:has(:checked) { background: var(--mustard); }
+.form .chips label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+.form .chips input:focus-visible { outline: none; }
+.form .chips .field-error { margin-top: 0; }
+.waitlist-note { max-width: 720px; margin-inline: auto; text-align: center; }
+.waitlist-note .lead { margin-inline: auto; }
+.hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .form input[type=radio], .form input[type=checkbox] { flex: none; width: 24px; height: 24px; accent-color: var(--chocolate); margin: 0; }
 .check { display: flex; gap: 12px; align-items: center; min-height: 44px; }
 .form .button { justify-self: start; }
@@ -421,6 +432,7 @@ details p { max-width: 38em; padding: 0 26px 24px; margin: 0; }
   .picker span { padding-inline: 18px; }
   .header-book { display: none; }
   .two { grid-template-columns: 1fr; }
+  .form .chips label { margin-right: 6px; }
   .form { border-radius: 30px; }
   .map { height: 360px; border-radius: 40px 120px 40px 40px; }
   .story .story-second { width: 42%; margin: -70px 2% 0 auto; }

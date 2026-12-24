@@ -30,7 +30,7 @@
     {% for item in navigation %}<a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.text }}</a>
     {% endfor %}
   </nav>
-  <a class="button small header-book" href="{{ b.bookingUrl }}">Book a run</a>
+  <a class="button small header-book" href="/request-a-run/">{{ request.button }}</a>
 </header>
 <main id="main">
 {{ content | safe }}
@@ -46,7 +46,7 @@
   </div>
   <p class="copyright">© {{ year }} {{ b.name }}</p>
 </footer>
-<div class="mobile-book"><span>Sessions from ${{ pricing.sessions[0].price }}</span><a class="button small" href="{{ b.bookingUrl }}">Book a run</a></div>
+{% if page.url != "/request-a-run/" %}<div class="mobile-book"><span>Sessions from ${{ pricing.sessions[0].price }}</span><a class="button small" href="/request-a-run/">{{ request.button }}</a></div>{% endif %}
 {% endif %}
 <script src="/assets/site.js" data-host="{{ b.url }}" data-ga="{{ b.tracking.googleAnalytics }}" data-pixel="{{ b.tracking.facebookPixel }}" defer></script>
 {% if journey %}<script src="/assets/journey.js" defer></script>{% endif %}

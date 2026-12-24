@@ -21,7 +21,7 @@ export default function (config) {
       if (!this.page.outputPath?.endsWith('.html')) return html;
       const root = '../'.repeat(this.page.url.split('/').length - 2) || './';
       if (this.page.url === '/') {
-        html = html.replace('</title>', '</title>\n<meta name="claude:search" content="Preview of the new Tracks 4 Treats website, a mobile dog gym in Austin. Visitors can read how a visit works, compare prices and plans, take a fitness quiz, and open the booking page. Cream, chocolate brown, mustard and coral with flowing waves and photos of dogs on treadmills.">');
+        html = html.replace('</title>', '</title>\n<meta name="claude:search" content="Preview of the new Tracks 4 Treats website, a mobile dog gym in Austin. Visitors can read how a visit works, compare prices and plans, take a fitness quiz, and request a run. Cream, chocolate brown, mustard and coral with flowing waves and photos of dogs on treadmills.">');
       }
       // Previews cannot show other sites inside a page.
       html = html.replace(/<iframe class="map round".*?<\/iframe>/s, '<div class="map round center"><p>Your Google map appears here on the live site.</p></div>');

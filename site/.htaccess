@@ -14,7 +14,7 @@ RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^ https://tracks4treats.com%{REQUEST_URI} [R=301,L]
 
 # Old WordPress addresses. The Google listing links to /booking-form/.
-RewriteRule ^booking-form/?$ https://tracks4treats.setmore.com/tracks4treats [R=301,L]
+RewriteRule ^booking-form/?$ /request-a-run/ [R=301,L]
 RewriteRule ^home/?$ / [R=301,L]
 RewriteRule ^unsubscribe-(me|confirmation)/?$ /form/ [R=301,L]
 RewriteRule ^(sitemap_index|page-sitemap|wp-sitemap)\.xml$ /sitemap.xml [R=301,L]

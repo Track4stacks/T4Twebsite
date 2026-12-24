@@ -4,7 +4,8 @@ Change a file here, then run `npm run build`. Every page that uses the informati
 
 | File | What it controls |
 | --- | --- |
-| `business.json` | Phone, email, hours, booking link, social links, service areas, map, visitor statistics, form address, who receives each form, flyer slogans |
+| `business.json` | Phone, email, hours, social links, service areas, map, visitor statistics, form address, who receives each form, flyer slogans |
+| `request.json` | The “Request a run” button, form choices and thank-you message |
 | `pricing.json` | Single-visit prices, plans, plan questions |
 | `about.json` | Curtis’s story on the About page |
 | `faqs.json` | The FAQs page |

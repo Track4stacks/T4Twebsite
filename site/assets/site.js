@@ -72,21 +72,65 @@ if (bar) {
 }
 
 // Forms. They send through Web3Forms, using the keys in business.json. A form without a key sends nothing.
-const formSubjects = { contact: 'New website message', waitlist: 'New waitlist request', subscription: 'New plan request' };
+const formSubjects = { contact: 'New website message', request: 'New run request', subscription: 'New plan request' };
 document.querySelectorAll('form[data-form]').forEach(form => {
   const status = form.querySelector('.form-status');
   const say = (text, error) => { status.textContent = text; status.classList.toggle('error', Boolean(error)); };
-  form.addEventListener('input', event => event.target.removeAttribute('aria-invalid'));
+  // Each field gets its own message in words, next to it.
+  form.querySelectorAll('label').forEach(label => {
+    if (label.closest('fieldset')) return;
+    const box = document.createElement('div');
+    box.className = 'field';
+    label.replaceWith(box);
+    box.append(label);
+  });
+  const boxOf = el => el.closest('fieldset') || el.closest('.field') || form;
+  const describe = (el, id, on) => {
+    const ids = (el.getAttribute('aria-describedby') || '').split(' ').filter(x => x && x !== id);
+    if (on) ids.push(id);
+    if (ids.length) el.setAttribute('aria-describedby', ids.join(' ')); else el.removeAttribute('aria-describedby');
+  };
+  const clear = box => {
+    const note = box.querySelector('.field-error');
+    box.querySelectorAll('[aria-invalid]').forEach(el => { el.removeAttribute('aria-invalid'); if (note) describe(el, note.id, false); });
+    if (note) note.remove();
+  };
+  const reason = (el, box) => {
+    if (el.dataset.error || box.dataset.error) return el.dataset.error || box.dataset.error;
+    if (el.type === 'radio') return 'Please choose one.';
+    if (el.type === 'checkbox') return 'Please check this box to continue.';
+    if (el.type === 'email' && el.value) return 'Please enter an email like name@example.com.';
+    return el.value ? 'Please check this answer.' : 'Please fill this in.';
+  };
+  form.querySelectorAll('[data-from-today]').forEach(el => { el.min = new Date().toLocaleDateString('en-CA'); });
+  form.addEventListener('input', event => clear(boxOf(event.target)));
   form.addEventListener('submit', async event => {
     event.preventDefault();
+    form.querySelectorAll('[data-pick-one]').forEach(group => {
+      group.querySelector('input').setCustomValidity(group.querySelector(':checked') ? '' : 'needed');
+    });
     const fields = [...form.elements].filter(el => el.name);
-    fields.forEach(el => (el.validity.valid ? el.removeAttribute('aria-invalid') : el.setAttribute('aria-invalid', 'true')));
-    const first = fields.find(el => !el.validity.valid);
-    if (first) {
+    fields.forEach(el => clear(boxOf(el)));
+    const wrong = fields.filter(el => !el.validity.valid);
+    wrong.forEach(el => {
+      const box = boxOf(el);
+      el.setAttribute('aria-invalid', 'true');
+      if (!box.querySelector('.field-error')) {
+        const note = document.createElement('p');
+        note.className = 'field-error';
+        note.id = `error-${fields.indexOf(el)}`;
+        note.textContent = reason(el, box);
+        box.append(note);
+      }
+      describe(el, box.querySelector('.field-error').id, true);
+    });
+    if (wrong.length) {
       say('Please check the highlighted fields.', true);
-      first.focus();
+      wrong[0].focus();
       return;
     }
+    // People never see this box, so only a bot fills it in.
+    if (form.elements.botcheck?.checked) return say('Sorry, we couldn’t send that. Please email us instead.', true);
     if (!form.dataset.formKey) {
       say('This is a preview, so nothing was sent.');
       return;
@@ -96,6 +140,8 @@ document.querySelectorAll('form[data-form]').forEach(form => {
     say('Sending…');
     try {
       const body = new FormData(form);
+      // Days and times allow several answers; send each list as one line.
+      for (const name of new Set(body.keys())) if (body.getAll(name).length > 1) body.set(name, body.getAll(name).join(', '));
       body.set('form', form.dataset.form);
       body.set('access_key', form.dataset.formKey);
       body.set('subject', formSubjects[form.dataset.form]);
@@ -105,13 +151,18 @@ document.querySelectorAll('form[data-form]').forEach(form => {
       if (!response.ok || result.success === false) throw new Error(result.message || response.status);
       if (form.dataset.next) { location.href = form.dataset.next; return; }
       form.reset();
-      say('Thank you! We’ll be in touch soon.');
+      say('Thank you! We’ll be in touch.');
     } catch {
       say('Something went wrong and your message was not sent. Please call or email us instead.', true);
     }
     button.disabled = false;
   });
 });
+
+// Price cards link here with the number of dogs already chosen
+const dogs = Number(new URLSearchParams(location.search).get('dogs'));
+const dogChoices = document.querySelectorAll('[data-form=request] [name="How many dogs"]');
+if (dogs > 0 && dogChoices.length) dogChoices[Math.min(dogs, dogChoices.length) - 1].checked = true;
 
 // Visitor statistics run on the real domain only, never on previews.
 if (location.origin === script.dataset.host) {
