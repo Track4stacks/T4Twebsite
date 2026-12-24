@@ -26,6 +26,40 @@ if (video) {
   label();
 }
 
+// Reviews: the arrows move one card at a time and go around at the ends
+document.querySelectorAll('[data-flip]').forEach(flip => {
+  const track = flip.querySelector('.flip-track');
+  const cards = [...track.children];
+  const controls = flip.querySelector('.flip-controls');
+  const count = flip.querySelector('[data-count]');
+  const left = i => cards[i].offsetLeft - cards[0].offsetLeft;
+  const max = () => track.scrollWidth - track.clientWidth;
+  const last = () => cards.findIndex((card, i) => left(i) >= max() - 4);
+  let now = 0;
+  const show = () => {
+    const seen = Math.max(1, Math.round(track.clientWidth / cards[0].offsetWidth));
+    count.textContent = `${now + 1}${seen > 1 ? ` and ${now + 2}` : ''} of ${cards.length}`;
+  };
+  const nearest = () => {
+    const at = track.scrollLeft;
+    now = cards.reduce((best, card, i) => (Math.abs(left(i) - at) < Math.abs(left(best) - at) ? i : best), 0);
+    show();
+  };
+  let timer;
+  track.addEventListener('scroll', () => { clearTimeout(timer); timer = setTimeout(nearest, 90); }, { passive: true });
+  addEventListener('resize', nearest);
+  controls.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const end = last() < 0 ? cards.length - 1 : last();
+    now = (now + Number(button.dataset.step) + end + 1) % (end + 1);
+    track.scrollTo({ left: left(now), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    show();
+  });
+  controls.hidden = false;
+  show();
+});
+
 // Hide the phone booking bar while a form or the final booking section is on screen
 const bar = document.querySelector('.mobile-book');
 if (bar) {

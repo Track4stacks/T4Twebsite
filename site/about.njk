@@ -6,6 +6,7 @@ description: Meet Tracks 4 Treats, the mobile dog gym that brings 1-on-1, dog-po
 band: true
 ---
 {% from "snap.njk" import snap %}
+{% from "stars.njk" import stars %}
 {% set me = about %}
 {% wave "choc", "coral", "mustard", 4, "under-header" %}
 <section class="page-head mustard">
@@ -36,6 +37,6 @@ band: true
 </section>
 {% wave "choc", "mustard", "cream", 3 %}
 <section class="section cream center-head"><h2 class="wide">What dog parents <span class="swoosh">say</span></h2>
-  <div class="three quotes">{% for r in reviews.more %}<blockquote><p>“{{ r.quote }}”</p><footer>{{ r.name }}, Google review</footer></blockquote>{% endfor %}</div>
-  <a class="text-link" href="{{ reviews.link }}">Read our {{ reviews.count }} Google reviews</a>
+  <div class="three quotes">{% for r in reviews.more %}<blockquote>{{ stars(r.stars) }}<p>“{{ r.quote }}”</p><footer>{{ r.name }}, Google review</footer></blockquote>{% endfor %}</div>
+  <p class="score"><b>{{ reviews.rating }}</b> {{ stars(5) }} <a class="text-link" href="{{ reviews.link }}">Read our {{ reviews.count }} Google reviews</a></p>
 </section>

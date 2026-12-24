@@ -6,6 +6,7 @@ band: true
 endsOn: choc
 ribbon: cream
 ---
+{% from "stars.njk" import stars %}
 {% from "snap.njk" import snap %}
 <section class="hero cream">
   <svg class="hero-waves wide-only" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="f-mustard" d="M0 0H1440V640C1330 730 1170 740 1050 640S900 350 720 236 400 170 250 180 60 170 0 104Z"/><path class="f-choc" d="M0 0H1440V480C1340 610 1200 640 1090 540S960 210 810 112 400 104 230 78 60 50 0 0Z"/></svg>
@@ -50,12 +51,18 @@ ribbon: cream
   </div>
 </section>
 {% wave "cream", "coral", "mustard", 3 %}
-<section class="section mustard split review">
+<section class="section mustard reviews" aria-labelledby="reviews-title">
   {% deco "right low", "none" %}
-  <img class="blob-photo" src="{{ photos.review.src }}" alt="{{ photos.review.alt }}" width="{{ photos.review.w }}" height="{{ photos.review.h }}" loading="lazy">
-  <div>
-    <blockquote><p>“{{ reviews.featured.quote }}”</p><footer>{{ reviews.featured.name }}, Google review</footer></blockquote>
-    <a class="text-link" href="{{ reviews.link }}">Read our {{ reviews.count }} Google reviews</a>
+  <div class="reviews-head">
+    <h2 id="reviews-title">Good dogs. <span class="line">Great <span class="swoosh">reviews.</span></span></h2>
+    <p class="score"><b>{{ reviews.rating }}</b> {{ stars(5) }} <a class="text-link" href="{{ reviews.link }}">{{ reviews.count }} Google reviews</a></p>
+  </div>
+  <div class="flip" data-flip>
+    <ul class="flip-track" tabindex="0" aria-label="Customer reviews">{% for r in reviews.flip %}
+      <li class="flip-card"><img src="{{ r.photo }}" alt="{{ r.alt }}" width="720" height="900" loading="lazy">
+        <blockquote>{{ stars(r.stars) }}<p>“{{ r.quote }}”</p><footer>{{ r.name }}, Google review</footer></blockquote></li>{% endfor %}
+    </ul>
+    <div class="flip-controls" hidden><button type="button" data-step="-1" aria-label="Previous review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><p aria-live="polite" data-count></p><button type="button" data-step="1" aria-label="Next review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
   </div>
 </section>
 {% wave "mustard", "choc", "cream", 4 %}
