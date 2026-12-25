@@ -1,0 +1,62 @@
+/* The five-phase treadmill story on How It Works. Colors come from styles.css. */
+t4t-journey { display: block; }
+.dog-journey .lead { margin-bottom: 44px; }
+.journey-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 8%; align-items: start; }
+.journey-sticky { position: sticky; top: 104px; }
+.journey-visual { --stride: 1.3s; --tail: 2s; background: var(--butter); border-radius: 90px 40px 90px 40px; overflow: hidden; }
+.journey-visual-top, .journey-visual-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding: 22px 34px; font: 700 17px/1.3 var(--display); }
+.journey-visual-top { letter-spacing: .08em; padding-bottom: 8px; }
+.journey-visual-bottom { padding-top: 0; font-size: 20px; }
+.motion-toggle { min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--espresso); font: 600 16px var(--body); letter-spacing: 0; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.journey-dog { display: block; width: 100%; height: auto; }
+
+.leg { transform-box: view-box; transform-origin: 285px 224px; animation: paw-step var(--stride) ease-in-out infinite alternate; }
+.front-leg { transform-origin: 341px 224px; }
+.rear-leg, .far-leg { animation-delay: calc(var(--stride) * -1); }
+.dog-tail { transform-origin: 212px 209px; animation: tail-wag var(--tail) ease-in-out infinite alternate; }
+.dog-body { animation: dog-bob var(--stride) ease-in-out infinite alternate; }
+.belt-treads { animation: belt-move var(--stride) linear infinite; }
+.journey-visual[data-phase="0"] :is(.leg, .belt-treads, .dog-body) { animation-play-state: paused; }
+.journey-visual[data-phase="0"] .dog-tail { animation-duration: 4s; }
+.journey-visual[data-phase="0"] .dog-tongue { opacity: 0; }
+.journey-visual[data-phase="1"] { --stride: 1.4s; --tail: 1.3s; }
+.journey-visual[data-phase="2"] { --stride: .7s; --tail: .65s; }
+.journey-visual[data-phase="3"] { --stride: .48s; --tail: .5s; }
+.journey-visual[data-phase="3"] .belt-treads { animation-timing-function: ease-in-out; }
+.journey-visual[data-phase="4"] { --stride: .32s; --tail: .35s; }
+.motion-paused * { animation-play-state: paused !important; }
+@keyframes paw-step { from { transform: rotate(-12deg); } to { transform: rotate(14deg); } }
+@keyframes tail-wag { from { transform: rotate(-12deg); } to { transform: rotate(13deg); } }
+@keyframes dog-bob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+@keyframes belt-move { from { transform: translateX(0); } to { transform: translateX(-24px); } }
+
+.journey-switches { display: flex; gap: 10px; margin: 18px 0 22px; }
+.journey-switches button { flex: 1; min-height: 46px; padding: 12px 6px 7px; border: 2.5px solid var(--chocolate); border-radius: 30px; background: transparent; color: var(--chocolate); font: 700 18px/1.1 var(--display); cursor: pointer; }
+.journey-switches button[aria-pressed="true"] { background: var(--chocolate); color: var(--cream); }
+
+.journey-chart { padding: 22px 26px; border-radius: 34px; background: var(--white); font-size: 16px; }
+.journey-chart > div:first-child, .chart-labels { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.journey-chart .eyebrow { margin: 0; font: 700 17px/1.3 var(--display); letter-spacing: .06em; color: var(--chocolate); }
+.journey-chart svg { width: 100%; margin: 12px 0 0; overflow: visible; }
+.journey-chart circle.is-active { fill: var(--coral) !important; stroke: var(--espresso) !important; r: 8; }
+.chart-note { margin: 12px 0 0; line-height: 1.5; }
+
+.journey-stage { min-height: 370px; padding: 42px 0 60px 30px; border-left: 7px solid var(--butter); transition: border-color .3s; scroll-margin-top: 70px; }
+.journey-stage.is-active { border-color: var(--coral); }
+.stage-number { font: 700 17px var(--display); letter-spacing: .14em; color: var(--chocolate); }
+.journey-stage h3 { font-size: clamp(32px, 3.2vw, 46px); font-weight: 800; line-height: 1; letter-spacing: -.02em; margin: 10px 0 12px; }
+.journey-stage p { max-width: 25em; }
+.journey-stage .stage-subtitle { font-weight: 700; margin-bottom: 10px; }
+.stage-benefit { display: flex; gap: 10px; align-items: center; font-weight: 600; }
+.stage-benefit span { width: 18px; height: 18px; border-radius: var(--blob); background: var(--mustard); }
+
+@media (max-width: 850px) { .journey-layout { gap: 5%; } .journey-visual-top, .journey-visual-bottom { padding-inline: 24px; } }
+@media (max-width: 600px) {
+  .journey-layout { display: block; }
+  .journey-sticky { position: relative; top: 0; }
+  .journey-visual { border-radius: 60px 30px 60px 30px; }
+  .journey-visual-top { padding: 20px 24px 6px 30px; }
+  .journey-chart { margin-bottom: 32px; }
+  .journey-stage { min-height: 0; padding: 22px 0 26px 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .dog-journey * { animation: none !important; transition: none !important; } .motion-toggle { display: none; } }

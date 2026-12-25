@@ -1,0 +1,21 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "{{ business.url }}/#organization",
+  "name": {{ business.name | dump | safe }},
+  "alternateName": "T4T",
+  "url": "{{ business.url }}",
+  "email": "{{ business.email }}",
+  "telephone": "{{ business.phoneLink }}",
+  "priceRange": "$$",
+  "logo": "{{ business.url }}/assets/badge.png",
+  "image": "{{ business.url }}{{ photos.van.src }}",
+  "geo": { "@type": "GeoCoordinates", "latitude": 30.302752, "longitude": -97.738163 },
+  "areaServed": {{ business.areas | dump | safe }},
+  "sameAs": [{% for name, link in business.social %}"{{ link }}"{% if not loop.last %}, {% endif %}{% endfor %}],
+  "openingHoursSpecification": [{% for h in business.hours %}
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": {{ h.schema | dump | safe }}, "opens": "{{ h.opens }}", "closes": "{{ h.closes }}" }{% if not loop.last %},{% endif %}{% endfor %}
+  ]
+}
+</script>

@@ -1,0 +1,27 @@
+# Web server settings for the live site (Hostinger). Copied to dist/ by the build.
+ErrorDocument 404 /404.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# One address for the real site: https, without www
+RewriteCond %{HTTP_HOST} ^www\.tracks4treats\.com$ [NC]
+RewriteRule ^ https://tracks4treats.com%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^tracks4treats\.com$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://tracks4treats.com%{REQUEST_URI} [R=301,L]
+
+# Old WordPress addresses. The Google listing links to /booking-form/.
+RewriteRule ^booking-form/?$ /request-a-run/ [R=301,L]
+RewriteRule ^home/?$ / [R=301,L]
+RewriteRule ^unsubscribe-(me|confirmation)/?$ /form/ [R=301,L]
+RewriteRule ^(sitemap_index|page-sitemap|wp-sitemap)\.xml$ /sitemap.xml [R=301,L]
+</IfModule>
+
+# Keep test copies at any other address out of search engines
+<IfModule mod_headers.c>
+SetEnvIfNoCase Host ^(www\.)?tracks4treats\.com$ LIVE_SITE
+Header set X-Robots-Tag "noindex, nofollow" env=!LIVE_SITE
+</IfModule>

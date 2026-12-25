@@ -1,0 +1,68 @@
+---
+layout: base.njk
+permalink: /plans/
+title: Pricing & Plans | Tracks 4 Treats Mobile Dog Gym Austin, TX
+description: Mobile dog gym prices in Austin, TX. Request a single visit, or choose a weekly, every-other-week, or custom plan for one to four dogs.
+script: plans.js
+endsOn: butter
+---
+{% wave "choc", "coral", "mustard", 4, "under-header" %}
+<section class="page-head mustard">
+  {% deco "right low", "coral" %}
+  <h1>Pricing & plans</h1><p class="lead">Every visit brings the gym to your door, with the same 1-on-1 coaching. Try a single session, or reserve your dog’s spot with a plan.</p></section>
+{% wave "mustard", "coral", "cream", 4 %}
+<section class="section cream center-head">
+  <h2 class="wide">Single <span class="swoosh">visits</span></h2>
+  {% include "prices.njk" %}
+</section>
+{% wave "cream", "mustard", "choc", 3 %}
+<section class="section choc" id="plans" data-plans='{{ pricing.plans | dump | escape }}'>
+  <h2 class="wide">Find your <span class="swoosh">pace</span></h2>
+  <p>Pick the cadence that fits your routine. Not sure which one? <a href="#quiz">Take the 60-second fitness quiz.</a></p>
+  <fieldset class="picker"><legend>How many dogs?</legend>{% for s in pricing.sessions %}<label><input type="radio" name="dogs" value="{{ s.dogs }}"{% if loop.first %} checked{% endif %}><span>{{ s.label }}</span></label>{% endfor %}</fieldset>
+  <div class="plan-grid">
+  {% for p in pricing.plans %}
+    <article class="plan plan-{{ p.id }}{% if p.popular %} popular{% endif %}" id="plan-{{ p.id }}" data-plan="{{ p.id }}" tabindex="-1">
+      {% if p.popular %}<p class="badge">Most popular</p>{% endif %}
+      <header><h3>{{ p.name }}</h3><p>{{ p.cadence }}</p></header>
+      <svg class="plan-wave" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0H400V22C340 44 280 36 210 20S70 4 0 30Z"/></svg>
+      <div class="plan-body">
+      {% if p.perWeek %}<label class="freq" for="sprint-freq">Sessions a week<select id="sprint-freq">{% for n in p.perWeek %}<option>{{ n }}</option>{% endfor %}</select></label>{% endif %}
+      <p class="price"><b data-each>${{ p.perSession["1"] }}</b><span> / session</span></p>
+      <p data-total>{{ p.runs }} sessions, ${{ p.runs * p.perSession["1"] }} every 4 weeks</p>
+      <ul class="ticks">{% for f in p.features %}<li>{{ f }}</li>{% endfor %}</ul>
+      <a class="button{% if not p.popular %} outline{% endif %}" data-start href="/subscription-form/?plan={{ p.id }}&dogs=1">{{ p.button }}</a>
+      </div>
+    </article>
+  {% endfor %}
+  </div>
+  <p class="fine">{{ pricing.billingNote }} All packages are subject to applicable state and local taxes. Billing options are available every 1, 2, or 4 weeks on all plans.</p>
+</section>
+{% wave "choc", "mustard", "cream", 2 %}
+<section class="section cream quiz-section" id="quiz">
+  {% deco "right top", "mustard" %}
+  <h2 class="wide">Find your dog’s <span class="swoosh">pace</span></h2>
+  <p>Answer three quick questions and we’ll recommend a starting plan. You can always adjust from there.</p>
+  <form class="form quiz" id="quiz-form" novalidate>
+    <fieldset><legend>How would you describe your dog’s energy level?</legend>
+      <label><input type="radio" name="energy" value="0"> Low: content with a walk or two</label>
+      <label><input type="radio" name="energy" value="1"> Moderate: needs regular exercise to settle</label>
+      <label><input type="radio" name="energy" value="2"> High: always ready for more, restless without it</label></fieldset>
+    <fieldset><legend>How much exercise does your dog get in a typical week right now?</legend>
+      <label><input type="radio" name="exercise" value="2"> Almost none</label>
+      <label><input type="radio" name="exercise" value="1"> A few walks here and there</label>
+      <label><input type="radio" name="exercise" value="0"> Daily walks or active play already</label></fieldset>
+    <fieldset><legend>Have you noticed any of these at home? Check any that apply.</legend>
+      <label><input type="checkbox" name="habit"> Destructive chewing</label>
+      <label><input type="checkbox" name="habit"> Zoomies or hyperactivity</label>
+      <label><input type="checkbox" name="habit"> Excessive barking</label>
+      <label><input type="checkbox" name="habit"> Restlessness or pacing</label></fieldset>
+    <button class="button" type="submit">See my recommendation</button>
+    <div class="quiz-result" role="status"></div>
+  </form>
+</section>
+{% wave "cream", "mustard", "butter", 4 %}
+<section class="section butter faq-list">
+  <h2>Choosing a <span class="swoosh">plan</span></h2>
+  <div>{% for i in pricing.questions %}<details><summary>{{ i.q }}</summary><p>{{ i.a }}</p></details>{% endfor %}</div>
+</section>

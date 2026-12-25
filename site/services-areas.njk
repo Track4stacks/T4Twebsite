@@ -1,0 +1,26 @@
+---
+layout: base.njk
+permalink: /services-areas/
+title: Service Areas | Tracks 4 Treats Mobile Dog Gym
+description: Our mobile dog gym serves Austin, Leander, Round Rock, Georgetown, Hutto, Manor, Elgin, Del Valle, and Manchaca. Not on the list? Send us a request and we’ll let you know when we reach you.
+endsOn: mustard
+footerRibbon: coral
+---
+{% from "snap.njk" import snap %}
+<section class="page-head choc with-photo">
+  {% deco "left low", "coral" %}
+  <div><p class="groove">{{ business.slogan.first }}</p><h1>Where we run</h1><p class="lead">We bring the gym to Austin and the cities around it.</p></div>
+  {{ snap(photos.van, "wide tilt-right blob-mustard", false) }}
+</section>
+{% wave "choc", "mustard", "cream", 1 %}
+<section class="section cream split map-split">
+  <div><h2>Our service <span class="swoosh">areas</span></h2><ul class="areas">{% for a in business.areas %}<li>{{ a }}</li>{% endfor %}</ul>
+  <p>Outside these areas, we charge a travel fee based on distance. See our <a href="/policies/">policies</a>.</p><a class="button" href="/request-a-run/">{{ request.button }}</a></div>
+  <div><iframe class="map round" src="{{ business.mapEmbed }}" title="Map of our service area" loading="lazy"></iframe><p><a class="text-link" href="{{ business.mapLink }}">Open the map in Google Maps</a></p></div>
+</section>
+{% wave "cream", "coral", "mustard", 2 %}
+<section class="section mustard split" id="waitlist">
+  {% deco "left low", "coral" %}
+  <div><h2>Not on the <span class="swoosh">map yet?</span></h2><p>Outside our area today? Use the same form, and we’ll let you know when we reach you.</p></div>
+  <div class="actions"><a class="button big" href="/request-a-run/">{{ request.button }}</a></div>
+</section>

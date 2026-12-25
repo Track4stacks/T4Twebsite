@@ -1,0 +1,41 @@
+---
+layout: base.njk
+permalink: /subscription-form/
+title: Start a Plan | Tracks 4 Treats Mobile Dog Gym
+noindex: true
+script: plans.js
+---
+<section class="page-head choc">
+  {% deco "right top", "coral" %}
+  <h1>Start your plan</h1><p class="lead">Tell us about you and your dog. We’ll follow up to find the days and times that work best for you.</p></section>
+{% wave "choc", "mustard", "cream", 1 %}
+<section class="section cream form-section" id="signup" data-plans='{{ pricing.plans | dump | escape }}'>
+<form class="form" data-form="subscription" data-form-url="{{ business.formEndpoint }}" data-form-key="{{ business.formKeys.subscription }}" data-next="/thank-you/" novalidate>
+  <p class="form-note">All fields are required unless marked optional.</p>
+  <h2>Your plan</h2>
+  <div class="two"><label for="s-plan">Plan<select id="s-plan" name="plan">{% for p in pricing.plans %}<option value="{{ p.id }}">{{ p.name }}: {{ p.cadence | lower }}</option>{% endfor %}</select></label>
+  <label for="s-dogs">Number of dogs<select id="s-dogs" name="dogs">{% for s in pricing.sessions %}<option>{{ s.dogs }}</option>{% endfor %}</select></label></div>
+  <label for="s-freq" id="s-freq-row" hidden>Sessions a week<select id="s-freq" name="sessionsPerWeek">{% for n in pricing.plans[2].perWeek %}<option>{{ n }}</option>{% endfor %}</select></label>
+  <p class="summary" id="s-summary" role="status"></p>
+  <p class="form-note">{{ pricing.billingNote }}</p>
+  <label for="s-billing">How often would you like to be billed?<select id="s-billing" name="billing">{% for o in pricing.billingOptions %}<option{% if loop.last %} selected{% endif %}>{{ o }}</option>{% endfor %}</select></label>
+  <label for="s-times">Days and times that usually work (optional)<input id="s-times" name="preferredTimes"></label>
+  <h2>About you</h2>
+  <div class="two"><label for="s-first">First name<input id="s-first" name="firstName" autocomplete="given-name" required></label>
+  <label for="s-last">Last name<input id="s-last" name="lastName" autocomplete="family-name" required></label></div>
+  <div class="two"><label for="s-phone">Phone number<input id="s-phone" name="phone" type="tel" autocomplete="tel" required></label>
+  <label for="s-email">Email<input id="s-email" name="email" type="email" autocomplete="email" required></label></div>
+  <label for="s-address">Address<input id="s-address" name="address" autocomplete="street-address" required></label>
+  <div class="two"><label for="s-city">City<input id="s-city" name="city" autocomplete="address-level2" required></label>
+  <label for="s-zip">Zip code<input id="s-zip" name="zip" autocomplete="postal-code" inputmode="numeric" required></label></div>
+  <h2>About your dog</h2>
+  <label for="s-names">Dog name(s)<input id="s-names" name="dogNames" required></label>
+  <fieldset><legend>Has your dog ever bitten anyone?</legend><label><input type="radio" name="bitten" value="No" required> No</label><label><input type="radio" name="bitten" value="Yes"> Yes</label></fieldset>
+  <label for="s-health">Any health concerns or allergies we should know about?<input id="s-health" name="health" required placeholder="Write “none” if there aren’t any"></label>
+  <fieldset><legend>Would you like to sign up for our newsletter?</legend><label><input type="radio" name="newsletter" value="No" required> No</label><label><input type="radio" name="newsletter" value="Yes"> Yes</label></fieldset>
+  <label class="check"><input type="checkbox" name="terms" value="Agreed" required><span>I agree to the <a href="/policies/">terms and policies</a>.</span></label>
+  <button class="button" type="submit">Send my plan request</button>
+  <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+  <p class="form-status" role="status"></p>
+</form>
+</section>

@@ -1,0 +1,21 @@
+---
+layout: base.njk
+permalink: /gallery/
+title: Pupmonials & Dog Gallery | Tracks 4 Treats Mobile Dog Gym
+description: Meet the dogs of Tracks 4 Treats, Austin’s mobile dog gym, and read what their people say about their runs.
+band: true
+---
+{% from "stars.njk" import stars %}
+{% wave "choc", "coral", "mustard", 4, "under-header" %}
+<section class="page-head mustard">
+  {% deco "right low", "coral" %}
+  <p class="groove">{{ business.slogan.groove }}</p><h1>Pupmonials</h1><p class="lead">Happy dogs, in their people’s words.</p></section>
+{% wave "mustard", "coral", "cream", 4 %}
+<section class="section cream" aria-label="Pupmonials">
+  <ul class="gallery" data-gallery data-src="/assets/pupmonials.json">{% for p in pupmonials %}
+    <li class="pup" data-pup="{{ p.id }}"><img src="{{ p.photo }}" alt="{{ p.alt }}" width="{{ p.width }}" height="{{ p.height }}" loading="lazy">
+      <blockquote>{% if p.quote %}<p>“{{ p.quote }}”</p>{% endif %}<footer><b>{{ p.dog }}</b>{% if p.owner %}, with {{ p.owner }}{% endif %}</footer></blockquote></li>{% endfor %}{% for r in reviews.flip %}
+    <li class="pup"><img src="{{ r.photo }}" alt="{{ r.alt }}" width="720" height="900" loading="lazy">
+      <blockquote>{{ stars(r.stars) }}<p>“{{ r.quote }}”</p><footer>{{ r.name }}, Google review</footer></blockquote></li>{% endfor %}
+  </ul>
+</section>

@@ -1,0 +1,34 @@
+{
+  "name": "Tracks 4 Treats Mobile Dog Gym",
+  "shortName": "Tracks 4 Treats",
+  "slogan": { "ask": "Love your dog?", "answer": "Jog your dog!", "groove": "Come get movin’ & groovin’", "first": "Austin’s first gym on wheels", "open": "Open for appointments" },
+  "url": "https://tracks4treats.com",
+  "email": "run@tracks4treats.com",
+  "phone": "(832) 542-3259",
+  "phoneLink": "+18325423259",
+  "hours": [
+    { "days": "Monday–Friday", "time": "4:30 PM–10 PM", "schema": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "16:30", "closes": "22:00" },
+    { "days": "Saturday–Sunday", "time": "8:30 AM–10 PM", "schema": ["Saturday", "Sunday"], "opens": "08:30", "closes": "22:00" }
+  ],
+  "social": {
+    "Instagram": "https://www.instagram.com/tracks4treats/",
+    "Facebook": "https://www.facebook.com/Tracks4Treats/",
+    "TikTok": "https://www.tiktok.com/@tracks4treats"
+  },
+  "areas": ["Austin", "Leander", "Round Rock", "Georgetown", "Hutto", "Manor", "Elgin", "Del Valle", "Manchaca"],
+  "mapEmbed": "https://www.google.com/maps/d/embed?mid=1sHcqGWER4TK43p97bA6iMHAdmaCbDO0&ehbc=2E312F",
+  "mapLink": "https://www.google.com/maps/d/viewer?mid=1sHcqGWER4TK43p97bA6iMHAdmaCbDO0",
+  "tracking": { "googleAnalytics": "G-FHVR548489", "facebookPixel": "1061740909350996" },
+  "uploads": { "repo": "Track4stacks/T4Twebsite", "branch": "claude/project-thread-4x9j27" },
+  "formEndpoint": "https://api.web3forms.com/submit",
+  "formKeys": {
+    "request": "",
+    "contact": "",
+    "subscription": ""
+  },
+  "formRecipients": {
+    "request": "run@tracks4treats.com",
+    "contact": "run@tracks4treats.com",
+    "subscription": "Plans@tracks4treats.com"
+  }
+}
