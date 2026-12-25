@@ -41,6 +41,7 @@ Pages keep the addresses they have on the current WordPress site, so search resu
 
 - **Forms do not send yet.** They are set up for [Web3Forms](https://web3forms.com). Paste each form's access key under `formKeys` in `content/business.json` and rebuild. The request and contact keys should deliver to run@tracks4treats.com (one key can be used for both), and the subscription key to Plans@tracks4treats.com; the inbox is chosen in Web3Forms, not here (`formRecipients` is only a note). Access keys are public by design. Until a form has a key, it says that nothing was sent. The forms collect home addresses and dog health details, so set a short data retention in Web3Forms.
 - Publish the `dist/` folder. `site/.htaccess` handles redirects from old addresses, the 404 page, and keeping test copies out of search engines.
+- **Gallery uploads.** The team adds and removes pupmonials at `/upload/`, which is not linked from the site. It saves straight to this repository, so run `git pull` before changing or building anything. It needs a GitHub fine-grained token limited to this repository with Contents "Read and write"; treat it like a password and never commit it. `uploads` in `content/business.json` names the branch it saves to: change it to the branch the live site deploys from at launch.
 - Google Analytics and the Facebook pixel run only on https://tracks4treats.com.
 
 Booking is covered in [BOOKING-INTEGRATION.md](BOOKING-INTEGRATION.md).

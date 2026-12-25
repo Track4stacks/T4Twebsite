@@ -10,6 +10,7 @@ Change a file here, then run `npm run build`. Every page that uses the informati
 | `about.json` | Curtis’s story on the About page |
 | `faqs.json` | The FAQs page |
 | `reviews.json` | Google rating and count, the reviews visitors flip through on the homepage (`flip`, with photos in `site/assets/reviews/`), and the quotes on the About page (`more`) |
+| `pupmonials.json` | The gallery. Normally changed on the `/upload/` page, not by hand |
 | `photos.json` | Which photo or video appears in each spot |
 | `navigation.json` | The menu |
 

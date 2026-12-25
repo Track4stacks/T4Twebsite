@@ -32,6 +32,7 @@
 .f-coral { fill: var(--coral); } .f-butter { fill: var(--butter); } .f-white { fill: var(--white); }
 
 * { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 110px; }
 body { margin: 0; background: var(--cream); color: var(--espresso); font: 17px/1.6 var(--body); overflow-x: clip; --focus: var(--espresso); }
 img, video { display: block; max-width: 100%; height: auto; }
@@ -188,6 +189,26 @@ blockquote { margin: 0; }
 .center-head > .score { justify-content: center; }
 .reviews-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 40px; margin-bottom: 34px; }
 .reviews-head h2 { margin: 0; }
+.reviews-more { margin: 30px 0 0; text-align: center; }
+/* The gallery: cards keep each photo's own shape and stack in columns. */
+.gallery { columns: 3 280px; column-gap: 26px; margin: 0; padding: 0; list-style: none; }
+.pup { break-inside: avoid; margin-bottom: 26px; border-radius: 40px; overflow: hidden; background: var(--white); }
+.pup:nth-child(3n + 2) { background: var(--mustard); }
+.pup:nth-child(3n + 2) .stars svg { fill: var(--chocolate); }
+.pup img { width: 100%; height: auto; }
+.pup blockquote { margin: 0; padding: 26px 28px 28px; }
+.pup blockquote p { font: 700 22px/1.2 var(--display); color: var(--chocolate); margin: 0 0 12px; }
+.pup .stars { margin-bottom: 12px; }
+/* The team's upload page */
+.upload { max-width: 768px; margin: 0 auto; padding: 34px 24px 90px; }
+.upload h1 { font-size: clamp(38px, 6vw, 60px); margin: 18px 0 28px; }
+.upload #current { margin-top: 44px; }
+.upload #current h2 { font-size: 34px; margin-bottom: 14px; }
+.upload-preview { max-height: 320px; width: auto; border-radius: 24px; }
+.upload-list { margin: 0; padding: 0; list-style: none; }
+.upload-list li { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 0; border-top: 2px solid var(--line); }
+.upload-list .button { flex: none; }
+.upload-list p { margin: 0; overflow-wrap: anywhere; }
 /* Reviews to flip through: swipe or scroll the row, or use the arrows. */
 .flip { position: relative; z-index: 1; }
 .flip-track { display: flex; gap: 26px; margin: 0; padding: 6px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 46px; }

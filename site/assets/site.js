@@ -164,6 +164,32 @@ const dogs = Number(new URLSearchParams(location.search).get('dogs'));
 const dogChoices = document.querySelectorAll('[data-form=request] [name="How many dogs"]');
 if (dogs > 0 && dogChoices.length) dogChoices[Math.min(dogs, dogChoices.length) - 1].checked = true;
 
+// Pupmonials added since the last build show up straight away, and removed ones disappear.
+const gallery = document.querySelector('[data-gallery]');
+if (gallery) {
+  const source = gallery.dataset.src;
+  const root = source.replace('assets/pupmonials.json', '');
+  const card = item => {
+    const li = document.createElement('li');
+    li.className = 'pup';
+    li.dataset.pup = item.id;
+    const img = Object.assign(new Image(item.width, item.height), { loading: 'lazy', alt: item.alt, src: root + item.photo.slice(1) });
+    const quote = document.createElement('blockquote');
+    if (item.quote) quote.append(Object.assign(document.createElement('p'), { textContent: `“${item.quote}”` }));
+    const footer = document.createElement('footer');
+    footer.append(Object.assign(document.createElement('b'), { textContent: item.dog }), item.owner ? `, with ${item.owner}` : '');
+    quote.append(footer);
+    li.append(img, quote);
+    return li;
+  };
+  fetch(source, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : Promise.reject(r.status))).then(items => {
+    const shown = [...gallery.querySelectorAll('[data-pup]')];
+    if (shown.map(li => li.dataset.pup).join() === items.map(item => item.id).join()) return;
+    shown.forEach(li => li.remove());
+    gallery.prepend(...items.map(card));
+  }).catch(() => {}); // the built-in cards stay
+}
+
 // Visitor statistics run on the real domain only, never on previews.
 if (location.origin === script.dataset.host) {
   const load = src => { const s = document.createElement('script'); s.async = true; s.src = src; document.head.append(s); };

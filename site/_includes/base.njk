@@ -7,6 +7,7 @@
 <title>{{ title }}</title>
 {% if description %}<meta name="description" content="{{ description }}">{% endif %}
 {% if noindex %}<meta name="robots" content="noindex,follow">{% endif %}
+{% if csp %}<meta http-equiv="Content-Security-Policy" content="{{ csp }}">{% endif %}
 <meta name="theme-color" content="#6E4A3B">
 <link rel="canonical" href="{{ b.url }}{{ page.url }}">
 <meta property="og:title" content="{{ title }}">
@@ -48,7 +49,7 @@
 </footer>
 {% if page.url != "/request-a-run/" %}<div class="mobile-book"><span>Sessions from ${{ pricing.sessions[0].price }}</span><a class="button small" href="/request-a-run/">{{ request.button }}</a></div>{% endif %}
 {% endif %}
-<script src="/assets/site.js" data-host="{{ b.url }}" data-ga="{{ b.tracking.googleAnalytics }}" data-pixel="{{ b.tracking.facebookPixel }}" defer></script>
+<script src="/assets/site.js" data-host="{{ b.url }}"{% if not noTracking %} data-ga="{{ b.tracking.googleAnalytics }}" data-pixel="{{ b.tracking.facebookPixel }}"{% endif %} defer></script>
 {% if journey %}<script src="/assets/journey.js" defer></script>{% endif %}
 {% if script %}<script src="/assets/{{ script }}" defer></script>{% endif %}
 </body>

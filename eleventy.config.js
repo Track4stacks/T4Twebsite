@@ -12,6 +12,8 @@ export default function (config) {
   shapes(config);
   config.addWatchTarget('content');
   config.addPassthroughCopy({ 'site/assets': 'assets' });
+  config.addPassthroughCopy({ 'content/pupmonials.json': 'assets/pupmonials.json' });
+  if (process.env.PREVIEW) config.ignores.add('site/upload.njk'); // it can only save from the real site
   if (!process.env.PREVIEW) config.addPassthroughCopy({ 'site/.htaccess': '.htaccess', 'site/robots.txt': 'robots.txt' });
   config.addGlobalData('year', () => new Date().getFullYear());
 
